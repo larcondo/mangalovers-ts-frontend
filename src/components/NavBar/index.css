@@ -1,0 +1,34 @@
+nav.nav-bar {
+  display: flex;
+}
+
+nav.nav-bar .links {
+  background-color: rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: flex-start;
+  flex: 1;
+}
+
+nav.nav-bar .login {
+  background-color: rgba(0,0,0,0.5);
+  padding: 1ch;
+  display: flex;
+  justify-content: center;
+  gap: 4ch;
+  flex: 0.2;
+}
+
+.navigation-link {
+  padding: 1ch 2ch;
+  text-decoration: none;
+  color: #e3e3e3;
+  border: 2px solid transparent;
+}
+
+.navigation-link:hover {
+  background-color: rgba(0,0,0,0.5);
+}
+
+.navigation-link.active {
+  background-color: darkgreen;
+}
