@@ -1,7 +1,79 @@
+import "./index.css";
+import { useState } from "react";
+import { LOGIN } from "../../graphql/mutations";
+import { useMutation } from "@apollo/client";
+import { saveToken } from "../../utils/localstorage";
+import { useNavigate } from "react-router-dom";
+
+interface LoginToken {
+  accessToken: string;
+}
+
+interface LoginResponse {
+  login: LoginToken;
+}
+
 const Login = () => {
+  const [username, setUsername] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const navigate = useNavigate();
+
+  const [login] = useMutation(LOGIN, {
+    onError: (err) => console.log(err),
+    onCompleted: (data: LoginResponse) => {
+      console.log(data.login.accessToken);
+      const { accessToken } = data.login;
+      saveToken(accessToken);
+      clearFields();
+      navigate("/");
+    },
+  });
+
+  const clearFields = () => {
+    setUsername("");
+    setPassword("");
+  }
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    login({
+      variables: {
+        username,
+        password
+      }
+    })
+  }
+
   return(
     <div>
       <h1>Login Page</h1>
+      <form onSubmit={onSubmit} className="login-form">
+          <div className="input-container">
+            <label htmlFor="username">Usuario*:</label>
+            <input
+              type="text"
+              name="username"
+              id="username"
+              value={username}
+              onChange={({ target }) => setUsername(target.value)}
+              placeholder="Usuario..."
+              autoComplete="Lucas"
+            />
+          </div>
+
+          <div className="input-container">
+            <label htmlFor="password">Contraseña*:</label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              value={password}
+              onChange={({ target }) => setPassword(target.value)}
+              placeholder="Contraseña..."
+            />
+          </div>
+          <button type="submit" className="login-button">Ingresar</button>
+      </form>
     </div>
   )
 }

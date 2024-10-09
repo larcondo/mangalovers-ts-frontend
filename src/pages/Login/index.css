@@ -1,0 +1,33 @@
+form.login-form {
+  background-color: rgba(0,0,0,0.2);
+  max-width: 500px;
+  margin: 1em auto;
+  padding: 2em 1em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 20px;
+  border-radius: 10px;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  /* background-color: blue; */
+}
+
+.input-container input {
+  padding: 1ch;
+}
+
+.input-container label {
+  text-align: left;
+}
+
+.login-button {
+  padding: 1em;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 4px;
+  border: none;
+}
