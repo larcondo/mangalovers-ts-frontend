@@ -1,0 +1,22 @@
+.form-add-serie input[type="text"] {
+  /* background-color: orange; */
+  padding: 1ch;
+}
+
+.form-add-serie input[type="number"] {
+  /* background-color: orange; */
+  padding: 1ch;
+  max-width: 20ch;
+}
+
+.form-add-serie button {
+  width: 50%;
+  padding: 1em 2em;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.form-add-serie input[type="checkbox"]:checked {
+  background-color: orange;
+  padding: 1em;
+}

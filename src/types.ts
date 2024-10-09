@@ -14,6 +14,17 @@ export interface Series {
   volumeQty: number;
 }
 
+export interface NewSeries {
+  name: string;
+  publisher: string;
+  writer: string;
+  illustrator: string;
+  format: string;
+  urlcover?: string;
+  singleVolume: boolean;
+  volumeQty: number;
+}
+
 export interface Volume {
   id: string;
   number: number;

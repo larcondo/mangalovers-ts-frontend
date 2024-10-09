@@ -8,6 +8,12 @@ export const ALL_SERIES = gql`
       name
       publisher
       format
+      volumeQty
+      urlcover
+      author {
+        writer
+        illustrator
+      }
     }
   }
 `;
