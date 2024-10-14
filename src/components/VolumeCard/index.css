@@ -1,0 +1,85 @@
+.volume-card {
+  width: 100%;
+  justify-self: center;
+  cursor: pointer;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  position: relative;
+}
+
+.volume-card a {
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+  color: #444488;
+}
+
+.volume-cover {
+  border: none;
+}
+
+.volume-cover::before {
+  /* content: '#99'; */
+  content: attr(vol-numb);
+  background-color: #cc2222;
+  border: 1px solid #ee2222;
+  border-radius: 0 0 14px 0;
+  color: white;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  /* padding: 4px; */
+  padding: 0.5ch 0.8ch;
+  z-index: 0;
+  /* padding: 0 0.5ch; */
+}
+
+.volume-cover::after {
+  transition: all 0.5s ease;
+  content: '';
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  text-align: center;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  background-color: rgba(0,0,0,0.5);
+  /* background-color: transparent; */
+  /* backdrop-filter: none; */
+  backdrop-filter: blur(2px);
+  color: white;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.volume-cover:hover:after {
+  content: attr(vol-title);
+  opacity: 1;
+}
+
+.volume-card .volume-cover img {
+  aspect-ratio: 5/7;
+  width: 100%;
+  display: block;
+}
+
+.volume-card p {
+  /* background-color: hsl(270, 70%, 81%); */
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.volume-card-header {
+  margin: 0;
+  padding: 0.5em;
+  /* padding: 0 0.5em; */
+  font-size: 0.8em;
+  font-weight: bold;
+  background-color: #1c1c1c;
+  color: #e3e3e3;
+}

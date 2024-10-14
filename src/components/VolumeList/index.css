@@ -1,0 +1,38 @@
+.volume-list {
+  /* display: flex;
+  flex-flow: row wrap;
+  gap: 10px 10px; */
+  display: grid;
+  grid-template-columns: 48% 48%;
+  column-gap: 4%;
+  row-gap: 2em;
+
+  width: 90%;
+  margin: 2em auto 3em auto;
+  /* background-color: lightgreen; */
+}
+
+
+@media screen and (width > 600px) {
+  .volume-list {
+    width: 90%;
+    grid-template-columns: 30% 30% 30%;
+    column-gap: calc(10% /2);
+  }
+}
+
+@media screen and (width > 800px) {
+  .volume-list {
+    width: 80%;
+    grid-template-columns: repeat(4, 22%);
+    column-gap: calc(12% /3);
+  }
+}
+
+@media screen and (width > 1000px) {
+  .volume-list {
+    width: 80%;
+    grid-template-columns: repeat(5, 18%);
+    column-gap: calc(10% /4);
+  }
+}
