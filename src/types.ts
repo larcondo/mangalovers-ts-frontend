@@ -31,7 +31,7 @@ export interface Volume {
   title?: string;
   sinopsis?: string;
   urlcover?: string;
-  seriesId: string;
+  series: Series;
 }
 
 export interface VolumeSimple {
@@ -39,4 +39,21 @@ export interface VolumeSimple {
   number: number;
   title?: string;
   series: Series;
+}
+
+export interface UserLogged {
+  username: string;
+  accessToken: string;
+}
+
+export interface UserSerie {
+  id: string;
+  userHasIt: boolean;
+  series: Series;
+}
+
+export interface UserVolume {
+  id: string;
+  userHasIt: boolean;
+  volume: Volume;
 }

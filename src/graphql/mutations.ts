@@ -32,6 +32,7 @@ export const LOGIN = gql`
       password: $password
     ) {
       accessToken
+      username
     }
   }
 `;

@@ -2,28 +2,29 @@ import "./index.css";
 import { useState } from "react";
 import { LOGIN } from "../../graphql/mutations";
 import { useMutation } from "@apollo/client";
-import { saveToken } from "../../utils/localstorage";
+// import { saveToken } from "../../utils/localstorage";
+import { setToken } from "../../utils/token";
 import { useNavigate } from "react-router-dom";
-
-interface LoginToken {
-  accessToken: string;
-}
+import { UserLogged } from "../../types";
+import { useSetRecoilState } from "recoil";
+import { userAtom } from "../../atoms/user";
 
 interface LoginResponse {
-  login: LoginToken;
+  login: UserLogged;
 }
 
 const Login = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const setUserData = useSetRecoilState(userAtom)
   const navigate = useNavigate();
 
   const [login] = useMutation(LOGIN, {
     onError: (err) => console.log(err),
-    onCompleted: (data: LoginResponse) => {
-      console.log(data.login.accessToken);
-      const { accessToken } = data.login;
-      saveToken(accessToken);
+    onCompleted: ({ login }: LoginResponse) => {
+      const { accessToken, username } = login;
+      setToken(accessToken);
+      setUserData({ username });
       clearFields();
       navigate("/");
     },
