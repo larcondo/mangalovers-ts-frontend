@@ -1,9 +1,10 @@
 nav.nav-bar {
   display: flex;
+  padding: 0 10%;
+  background-color: rgba(0,0,0,0.2);
 }
 
 nav.nav-bar .links {
-  background-color: rgba(0,0,0,0.2);
   display: flex;
   justify-content: flex-start;
   flex: 1;

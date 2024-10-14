@@ -1,4 +1,5 @@
 import "./index.css";
+import { Link } from "react-router-dom";
 import { Series } from "../../types";
 import CoverImage from "../CoverImage";
 
@@ -9,11 +10,12 @@ interface MangaCardProps {
 const MangaCard = ({ series }: MangaCardProps) => {
   return(
     <div className="manga-card">
-      <div className="manga-cover">
-        { series.urlcover && series.urlcover !== "" && <CoverImage url={series.urlcover} /> }
-        { !series.urlcover && <CoverImage url="/series/slamdunk.jpg" /> }
-      </div>
-      <p>{ series.name }</p>
+      <Link to={`/series/${series.id}`}>
+        <div className="manga-cover">
+          <CoverImage url={series.urlcover} />
+        </div>
+        <p>{ series.name }</p>
+      </Link>
     </div>
   )
 }

@@ -1,0 +1,18 @@
+.series-layout {
+  margin: 1em auto;
+  max-width: 600px;
+}
+
+.series-layout .cover-section {
+  width: 300px;
+  aspect-ratio: 9/16;
+}
+
+.series-layout .cover-section img {
+  width: 100%;
+}
+
+.series-layout .info-section {
+  text-align: left;
+  padding: 1em;
+}

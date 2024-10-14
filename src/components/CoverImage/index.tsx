@@ -1,14 +1,15 @@
+import coverNotFound from "../../assets/cover-not-found.jpg";
 const SERVER_IMG_PREFIX = "http://localhost:3010";
 
 interface CoverImageProps {
-  url: string;
+  url: string | undefined;
 }
 
 const CoverImage = ({ url }: CoverImageProps) => {
-  if (!url) return null
+  const coverUrl = !url ? coverNotFound : `${SERVER_IMG_PREFIX}${url}`;
 
   return(
-    <img src={`${SERVER_IMG_PREFIX}${url}`} alt='Cover' loading='lazy' />
+    <img src={coverUrl} alt='Cover' loading='lazy' />
   )
 }
 

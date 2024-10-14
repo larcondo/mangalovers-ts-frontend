@@ -1,0 +1,18 @@
+.volume-layout {
+  margin: 1em auto;
+  max-width: 600px;
+}
+
+.volume-layout .cover-section {
+  width: 300px;
+  aspect-ratio: 9/16;
+}
+
+.volume-layout .cover-section img {
+  width: 100%;
+}
+
+.volume-layout .info-section {
+  text-align: left;
+  padding: 1em;
+}
