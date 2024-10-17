@@ -1,9 +1,9 @@
 import { gql } from "@apollo/client";
 
 export const ALL_SERIES = gql`
-  query AllSeries {
+  query AllSeries($page: Int) {
     seriesQty
-    allSeries {
+    allSeries(page: $page) {
       id
       name
       publisher
@@ -14,6 +14,14 @@ export const ALL_SERIES = gql`
         writer
         illustrator
       }
+    }
+    seriesPagination(page: $page) {
+      page
+      totalPages
+      hasNextPage
+      nextPage
+      totalEntries
+      offset
     }
   }
 `;
@@ -100,18 +108,18 @@ export const SERIES_DETAILS = gql`
 
 export const VOLUME_DETAILS = gql`
   query VolumeDetails($volumeId: String!) {
-  volumeDetails(volumeId: $volumeId) {
-    id
-    number
-    series {
+    volumeDetails(volumeId: $volumeId) {
       id
-      name
-      format
-      publisher
+      number
+      series {
+        id
+        name
+        format
+        publisher
+      }
+      sinopsis
+      title
+      urlcover
     }
-    sinopsis
-    title
-    urlcover
   }
-}
 `;

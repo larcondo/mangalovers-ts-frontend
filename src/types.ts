@@ -25,6 +25,15 @@ export interface NewSeries {
   volumeQty: number;
 }
 
+export interface Pagination {
+  page: number;
+  totalPages: number;
+  totalEntries?: number;
+  offset: number;
+  hasNextPage: boolean;
+  nextPage: number | null;
+}
+
 export interface Volume {
   id: string;
   number: number;
