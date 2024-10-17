@@ -106,6 +106,47 @@ export const SERIES_DETAILS = gql`
   }
 `
 
+export const VOLUME_DETAILS_WITH_AUTH = gql`
+  query UserVolumes($volumeId: String!) {
+    userVolumes(volumeId: $volumeId) {
+      id
+      userHasIt
+      volume {
+        id
+        number
+        sinopsis
+        title
+        urlcover
+        series {
+          name
+          id
+          format
+          publisher
+          urlcover
+          volumeQty
+          author {
+            illustrator
+            writer
+          }
+        }
+      }
+    }
+    volumeDetails(volumeId: $volumeId) {
+      id
+      number
+      series {
+        id
+        name
+        format
+        publisher
+      }
+      sinopsis
+      title
+      urlcover
+    }
+  }
+`;
+
 export const VOLUME_DETAILS = gql`
   query VolumeDetails($volumeId: String!) {
     volumeDetails(volumeId: $volumeId) {

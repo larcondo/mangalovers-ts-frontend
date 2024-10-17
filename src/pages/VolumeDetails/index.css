@@ -16,3 +16,10 @@
   text-align: left;
   padding: 1em;
 }
+
+.action-buttons-container {
+  padding: 1em 0;
+  justify-content: space-between;
+  gap: 2ch;
+  width: 28ch;
+}

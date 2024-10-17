@@ -36,3 +36,39 @@ export const LOGIN = gql`
     }
   }
 `;
+
+export const USER_ADD_VOLUME = gql`
+  mutation UserAddVolume($volumeId: String!) {
+    userAddVolume(volumeId: $volumeId) {
+      id
+      userHasIt
+      volume {
+        number
+        series {
+          name
+        }
+      }
+    }
+  }
+`;
+
+export const USER_REMOVE_VOLUME = gql`
+  mutation UserRemoveVolume($volumeId: String!) {
+    userRemoveVolume(volumeId: $volumeId)
+  }
+`;
+
+export const USER_TOGGLE_READ = gql`
+  mutation UserToggleVolume($volumeId: String!) {
+    userToggleVolume(volumeId: $volumeId) {
+      id
+      userHasIt
+      volume {
+        number
+        series {
+          name
+        }
+      }
+    }
+  }
+`;

@@ -1,0 +1,36 @@
+.action-button {
+  padding: 1.5ch 2ch;
+  cursor: pointer;
+  background-color: transparent;
+  box-sizing: border-box;
+  border-radius: 8px;
+  flex: 0 1 50%;
+}
+
+.action-button:disabled {
+  background-color: grey;
+}
+
+.action-button.readIt {
+  border: 3px solid hsl(120, 100%, 75%);
+}
+
+.action-button.wanted {
+  border: 3px solid hsl(271, 76%, 83%);
+}
+
+.action-button.readIt.active:not(:disabled) {
+  background-color: hsl(120, 100%, 75%);
+  border: 3px solid transparent;
+  color: #1c1c1c;
+}
+
+.action-button.active.wanted:not(:disabled) {
+  background-color: hsl(271, 76%, 83%);
+  border: 3px solid transparent;
+  color: #1c1c1c;
+}
+
+.check-symbol {
+  font-size: 0.9em;
+}
