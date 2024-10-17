@@ -3,6 +3,8 @@ import { useQuery } from "@apollo/client";
 import { USER_VOLUMES } from "../../graphql/queries";
 import { useState } from "react";
 
+import VolumeCard from "../../components/VolumeCard";
+
 interface UserVolumesResponse {
   userVolumes: UserVolume[];
 }
@@ -20,11 +22,9 @@ const UserVolumes = () => {
   return(
     <div>
       <h1>UserVolumes Page</h1>
-      <p>Visible si usuario está logueado</p>
-
       { result.loading
         ? <p>Cargando...</p>
-        : <div className="max-w-500 m0-auto">
+        : <div className="m0-auto">
           { volumes && <UserVolumesList volumes={volumes.userVolumes} /> }
         </div>
       }
@@ -40,9 +40,9 @@ interface UserVolumesListProps {
 const UserVolumesList = ({ volumes }: UserVolumesListProps) => {
   if (!volumes) return null
   return(
-    <ul>
-      { volumes.map(v => <li key={v.id}>{ v.volume.series.name } | { v.volume.number } | { v.volume.title }</li> )}
-    </ul>
+    <div className="volume-list">
+      { volumes.map(v => <VolumeCard volume={v.volume} key={v.id} /> )}
+    </div>
   )
 }
 
