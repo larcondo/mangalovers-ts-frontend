@@ -2,7 +2,7 @@ import "./index.css";
 import { useState } from "react";
 import { LOGIN } from "../../graphql/mutations";
 import { useMutation } from "@apollo/client";
-// import { saveToken } from "../../utils/localstorage";
+import { saveToken, saveUserData } from "../../utils/localstorage";
 import { setToken } from "../../utils/token";
 import { useNavigate } from "react-router-dom";
 import { UserLogged } from "../../types";
@@ -24,7 +24,9 @@ const Login = () => {
     onCompleted: ({ login }: LoginResponse) => {
       const { accessToken, username } = login;
       setToken(accessToken);
+      saveToken(accessToken);
       setUserData({ username });
+      saveUserData({ username });
       clearFields();
       navigate("/");
     },

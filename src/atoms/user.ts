@@ -1,10 +1,7 @@
 import { atom } from "recoil";
+import { UserLoggedSimple } from "../types";
 
-interface UserLogged {
-  username: string;
-}
-
-export const userAtom = atom<UserLogged | null>({
+export const userAtom = atom<UserLoggedSimple | null>({
   key: "userAtom",
   default: null,
 })

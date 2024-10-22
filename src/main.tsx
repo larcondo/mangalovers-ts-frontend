@@ -7,7 +7,7 @@ import { ApolloClient, ApolloProvider, createHttpLink, InMemoryCache } from "@ap
 import { setContext } from "@apollo/client/link/context";
 import { getToken } from "./utils/token.ts";
 
-const httpLink = createHttpLink({ uri: "http://localhost:4000" });
+const httpLink = createHttpLink({ uri: import.meta.env.VITE_APOLLO_SERVER_URL });
 
 const authLink = setContext((_, { headers, ...context }) => {
   const token = getToken();
