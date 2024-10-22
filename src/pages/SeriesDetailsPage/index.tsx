@@ -17,7 +17,7 @@ interface Response {
   volumesBySeries: Volume[];
 }
 
-const SeriesDetails = () => {
+const SeriesDetailsPage = () => {
   const { id } = useLoaderData() as SeriesDetailsParams;
   const [series, setSeries] = useState<Series | null>();
   const [volumes, setVolumes] = useState<Volume[] | null>(null);
@@ -36,7 +36,7 @@ const SeriesDetails = () => {
   return(
     <div>
       <h1>{ series ? series.name : "SeriesDetails Page" }</h1>
-      {/* <p>Serie id: { id }</p> */}
+
       { series &&
         <div className="flex-row series-layout">
           <div className="cover-section">
@@ -62,4 +62,4 @@ const SeriesDetails = () => {
   )
 }
 
-export default SeriesDetails
+export default SeriesDetailsPage;

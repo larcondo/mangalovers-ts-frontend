@@ -9,7 +9,7 @@ interface UserVolumesResponse {
   userVolumes: UserVolume[];
 }
 
-const UserVolumes = () => {
+const UserVolumesPage = () => {
   const [volumes, setVolumes] = useState<UserVolumesResponse | null>();
 
   const result = useQuery(USER_VOLUMES, {
@@ -33,4 +33,4 @@ const UserVolumes = () => {
   )
 }
 
-export default UserVolumes
+export default UserVolumesPage;

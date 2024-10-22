@@ -4,7 +4,7 @@ import { useQuery, useMutation } from "@apollo/client";
 import { useState } from "react";
 import { useRecoilState } from "recoil";
 import { userAtom } from "../../atoms/user";
-import { VOLUME_DETAILS, VOLUME_DETAILS_WITH_AUTH } from "../../graphql/queries";
+import { VOLUME_DETAILS, VOLUME_DETAILS_WITH_AUTH, USER_SERIES } from "../../graphql/queries";
 import { USER_ADD_VOLUME, USER_REMOVE_VOLUME, USER_TOGGLE_READ } from "../../graphql/mutations";
 import { UserVolume, Volume } from "../../types";
 
@@ -31,7 +31,7 @@ interface ToggleVolData {
   userToggleVolume: UserVolume;
 }
 
-const VolumeDetails = () => {
+const VolumeDetailsPage = () => {
   const [user] = useRecoilState(userAtom);
   const { id } = useLoaderData() as VolumeDetailsParams;
   const [volume, setVolume] = useState<Volume | null>(null);
@@ -61,7 +61,7 @@ const VolumeDetails = () => {
     onCompleted: (data: AddVolData) => {
       setUVol(data.userAddVolume);
     },
-    refetchQueries: [VOLUME_DETAILS_WITH_AUTH],
+    refetchQueries: [VOLUME_DETAILS_WITH_AUTH, USER_SERIES],
   });
 
   const [remVol, { loading: rLoading }] = useMutation(USER_REMOVE_VOLUME, {
@@ -70,7 +70,7 @@ const VolumeDetails = () => {
       console.log(data);
       setUVol(null);
     },
-    refetchQueries: [VOLUME_DETAILS_WITH_AUTH],
+    refetchQueries: [VOLUME_DETAILS_WITH_AUTH, USER_SERIES],
   });
 
   const [toggleRead, { loading: tLoading }] = useMutation(USER_TOGGLE_READ, {
@@ -134,4 +134,4 @@ const VolumeDetails = () => {
   )
 }
 
-export default VolumeDetails
+export default VolumeDetailsPage;

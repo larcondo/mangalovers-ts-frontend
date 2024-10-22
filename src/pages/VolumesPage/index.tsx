@@ -40,4 +40,4 @@ const VolumesPage = () => {
   )
 }
 
-export default VolumesPage
+export default VolumesPage;

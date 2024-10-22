@@ -13,7 +13,7 @@ interface LoginResponse {
   login: UserLogged;
 }
 
-const Login = () => {
+const LoginPage = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const setUserData = useSetRecoilState(userAtom)
@@ -81,4 +81,4 @@ const Login = () => {
   )
 }
 
-export default Login
+export default LoginPage;

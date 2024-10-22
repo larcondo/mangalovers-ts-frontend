@@ -39,4 +39,4 @@ const UserSummaryPage = () => {
   )
 }
 
-export default UserSummaryPage
+export default UserSummaryPage;

@@ -87,6 +87,7 @@ const AddSeriePage = () => {
           name="urlcover" 
           id="urlcover" 
           placeholder="Url cover"
+          onChange={({ target }) => setNewSerie(prev => ({ ...prev, urlcover: target.value }))}
         />
         <input 
           type="number" 
@@ -114,4 +115,4 @@ const AddSeriePage = () => {
   )
 }
 
-export default AddSeriePage
+export default AddSeriePage;

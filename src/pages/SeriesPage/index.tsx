@@ -56,4 +56,4 @@ const SeriesPage = () => {
   )
 }
 
-export default SeriesPage
+export default SeriesPage;

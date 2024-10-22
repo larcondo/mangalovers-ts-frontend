@@ -9,7 +9,7 @@ interface UserSeriesResponse {
   userSeries: UserSerie[];
 }
 
-const UserSeries = () => {
+const UserSeriesPage = () => {
   const [series, setSeries] = useState<UserSeriesResponse | null>();
 
   const result = useQuery(USER_SERIES, {
@@ -33,4 +33,4 @@ const UserSeries = () => {
   )
 }
 
-export default UserSeries
+export default UserSeriesPage;
