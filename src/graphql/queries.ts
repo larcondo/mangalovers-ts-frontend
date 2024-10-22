@@ -79,6 +79,41 @@ export const USER_VOLUMES = gql`
   }
 `;
 
+export const USER_SUMMARY = gql`
+  query UserSummary {
+    userSummary {
+      seriesQty
+      volumeQty
+      lastVolumes {
+        id
+        userHasIt
+        volume {
+          id
+          number
+          sinopsis
+          title
+          urlcover
+          series {
+            name
+          }
+        }
+      }
+      lastSeries {
+        id
+        userHasIt
+        series {
+          id
+          name
+          format
+          publisher
+          urlcover
+          volumeQty
+        }
+      }
+    }
+  }
+`;
+
 export const SERIES_DETAILS = gql`
   query SeriesDetails($seriesId: String!) {
     seriesDetails(seriesId: $seriesId) {

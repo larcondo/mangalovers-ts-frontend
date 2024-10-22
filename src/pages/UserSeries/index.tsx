@@ -3,7 +3,7 @@ import { USER_SERIES } from "../../graphql/queries";
 import { UserSerie } from "../../types";
 import { useState } from "react";
 
-import MangaCard from "../../components/MangaCard";
+import UserMangaList from "../../components/UserMangaList";
 
 interface UserSeriesResponse {
   userSeries: UserSerie[];
@@ -26,22 +26,9 @@ const UserSeries = () => {
       { result.loading
         ? <p>Cargando...</p>
         : <div className="m0-auto">
-          { series && <UserSeriesList series={series.userSeries} /> }
+          { series && <UserMangaList series={series.userSeries} /> }
         </div>
       }
-    </div>
-  )
-}
-
-interface UserSeriesListProps {
-  series: UserSerie[];
-}
-
-const UserSeriesList = ({ series }: UserSeriesListProps) => {
-  if (!series) return null
-  return(
-    <div className="manga-list">
-      { series.map(s => <MangaCard series={s.series} key={s.id} /> )}
     </div>
   )
 }

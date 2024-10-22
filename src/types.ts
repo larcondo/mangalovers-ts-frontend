@@ -55,6 +55,8 @@ export interface UserLogged {
   accessToken: string;
 }
 
+export type UserLoggedSimple = Omit<UserLogged, "accessToken">;
+
 export interface UserSerie {
   id: string;
   userHasIt: boolean;
@@ -65,4 +67,11 @@ export interface UserVolume {
   id: string;
   userHasIt: boolean;
   volume: Volume;
+}
+
+export interface UserSummary {
+  seriesQty: number;
+  volumeQty: number;
+  lastVolumes: UserVolume[];
+  lastSeries: UserSerie[];
 }
