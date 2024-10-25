@@ -1,85 +1,72 @@
 import { gql } from "@apollo/client";
+import { ALL_FRAGMENTS } from "./fragments";
 
 export const ALL_SERIES = gql`
+  ${ALL_FRAGMENTS.Series.complete}
+  ${ALL_FRAGMENTS.Pagination.complete}
   query AllSeries($page: Int) {
     seriesQty
     allSeries(page: $page) {
-      id
-      name
-      publisher
-      format
-      volumeQty
-      urlcover
-      author {
-        writer
-        illustrator
-      }
+      ...SeriesFieldsComplete
     }
     seriesPagination(page: $page) {
-      page
-      totalPages
-      hasNextPage
-      nextPage
-      totalEntries
-      offset
+      ...PaginationFieldsComplete
     }
   }
 `;
 
 export const ALL_VOLUMES = gql`
+  ${ALL_FRAGMENTS.Volume.complete}
   query AllVolumes {
     volumeQty
     allVolumes {
-      id
-      number
-      title
-      sinopsis
-      title
-      urlcover
-      series {
-        name
-      }
+      ...VolumeFieldsComplete
     }
   }
 `;
 
 export const USER_SERIES = gql`
+  ${ALL_FRAGMENTS.Series.noAuthor}
   query UserSeries {
   userSeries {
     id
     userHasIt
     series {
-      id
-      name
-      format
-      publisher
-      urlcover
-      volumeQty
+      ...SeriesFieldsNoAuthor
     }
   }
 }
 `;
 
 export const USER_VOLUMES = gql`
-  query UserVolumes {
-    userVolumes {
+  ${ALL_FRAGMENTS.Volume.complete}
+  query UserVolumes($volumeId: String!) {
+    userVolumes(volumeId: $volumeId) {
       id
       userHasIt
       volume {
-        id
-        number
-        sinopsis
-        title
-        urlcover
-        series {
-          name
-        }
+        ...VolumeFieldsComplete
+      }
+    }
+  }
+`;
+
+export const USER_VOLUMES_BY_ID = gql`
+  ${ALL_FRAGMENTS.Volume.complete}
+  query UserVolumesById($volumeId: String!) {
+    userVolumes(volumeId: $volumeId) {
+      id
+      userHasIt
+      volume {
+        ...VolumeFieldsComplete
       }
     }
   }
 `;
 
 export const USER_SUMMARY = gql`
+  ${ALL_FRAGMENTS.Volume.basic}
+  ${ALL_FRAGMENTS.Series.noAuthor}
   query UserSummary {
     userSummary {
       seriesQty
@@ -88,11 +75,7 @@ export const USER_SUMMARY = gql`
         id
         userHasIt
         volume {
-          id
-          number
-          sinopsis
-          title
-          urlcover
+          ...VolumeFieldsBasic
           series {
             name
           }
@@ -102,12 +85,7 @@ export const USER_SUMMARY = gql`
         id
         userHasIt
         series {
-          id
-          name
-          format
-          publisher
-          urlcover
-          volumeQty
+          ...SeriesFieldsNoAuthor
         }
       }
     }
@@ -115,87 +93,27 @@ export const USER_SUMMARY = gql`
 `;
 
 export const SERIES_DETAILS = gql`
+  ${ALL_FRAGMENTS.Series.complete}
+  ${ALL_FRAGMENTS.Volume.complete}
   query SeriesDetails($seriesId: String!) {
     seriesDetails(seriesId: $seriesId) {
-      id
-      name
-      publisher
-      format
-      urlcover
-      volumeQty
-      author {
-        illustrator
-        writer
-      }
+      ...SeriesFieldsComplete
     }
     volumesBySeries(seriesId: $seriesId) {
-      id
-      number
-      series {
-        name
-      }
-      title
-      sinopsis
-      urlcover
+      ...VolumeFieldsComplete
     }
   }
 `
 
-export const VOLUME_DETAILS_WITH_AUTH = gql`
-  query UserVolumes($volumeId: String!) {
-    userVolumes(volumeId: $volumeId) {
-      id
-      userHasIt
-      volume {
-        id
-        number
-        sinopsis
-        title
-        urlcover
-        series {
-          name
-          id
-          format
-          publisher
-          urlcover
-          volumeQty
-          author {
-            illustrator
-            writer
-          }
-        }
-      }
-    }
-    volumeDetails(volumeId: $volumeId) {
-      id
-      number
-      series {
-        id
-        name
-        format
-        publisher
-      }
-      sinopsis
-      title
-      urlcover
-    }
-  }
-`;
-
 export const VOLUME_DETAILS = gql`
+  ${ALL_FRAGMENTS.Volume.basic}
+  ${ALL_FRAGMENTS.Series.basic}
   query VolumeDetails($volumeId: String!) {
     volumeDetails(volumeId: $volumeId) {
-      id
-      number
+      ...VolumeFieldsBasic
       series {
-        id
-        name
-        format
-        publisher
+        ...SeriesFieldsBasic
       }
-      sinopsis
-      title
-      urlcover
     }
   }
 `;

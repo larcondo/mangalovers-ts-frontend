@@ -9,7 +9,7 @@ interface VolumeListProps {
 const VolumeList = ({ volumes }: VolumeListProps) => {
 
   // if (!volumes) return null
-  if (!volumes || !volumes.length) return <p>No hay volumenes.</p>
+  if (!volumes || !volumes.length) return <NoVolumes />
 
   return(
     <div className='volume-list'>
@@ -18,6 +18,14 @@ const VolumeList = ({ volumes }: VolumeListProps) => {
           <VolumeCard key={v.id} volume={v} />
         ))
       }
+    </div>
+  )
+}
+
+const NoVolumes = () => {
+  return(
+    <div className="flex-column" style={{ padding: "2em 0", maxWidth: "700px", margin: "2em auto" }}>
+      <p>No hay volumenes.</p>
     </div>
   )
 }

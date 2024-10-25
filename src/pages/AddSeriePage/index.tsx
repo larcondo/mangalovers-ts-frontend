@@ -1,8 +1,9 @@
 import "./index.css";
 import { NewSeries } from "../../types";
-import {  useState } from "react";
-import { ADD_SERIE } from "../../graphql/mutations";
+import { useState } from "react";
 import { useMutation } from "@apollo/client";
+import { ADD_SERIE } from "../../graphql/mutations";
+import { AddSerieResponse } from "../../graphql/types";
 
 const initialNewSerie: NewSeries = {
   name: "",
@@ -21,27 +22,23 @@ interface SeriesTemp {
   publisher: string;
 }
 
-interface Response {
-  addSerie: SeriesTemp;
-}
-
 const AddSeriePage = () => {
   const [newSerie, setNewSerie] = useState<NewSeries>(initialNewSerie);
   const [added, setAdded] = useState<SeriesTemp[]>([]);
 
-  const [add, result] = useMutation<Response>(ADD_SERIE, {
+  const [add, result] = useMutation<AddSerieResponse>(ADD_SERIE, {
     variables: newSerie,
     onError: (err) => console.log(err),
     onCompleted: (data) => {
       setAdded([...added, data.addSerie]);
-      console.log(data);
+      // console.log(data);
       setNewSerie(initialNewSerie);
     }
   });
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("onsubimit");
+    // console.log("onsubmit");
     add();
   }
   

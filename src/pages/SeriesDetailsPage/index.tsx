@@ -4,17 +4,14 @@ import { SERIES_DETAILS } from "../../graphql/queries";
 import { useQuery } from "@apollo/client";
 import { Series, Volume } from "../../types";
 import { useState } from "react";
+import { SeriesDetailsResponse } from "../../graphql/types";
 
 import CoverImage from "../../components/CoverImage";
 import VolumeList from "../../components/VolumeList";
+import AddVolumeForm from "../../components/AddVolumeForm";
 
 interface SeriesDetailsParams {
   id: string;
-}
-
-interface Response {
-  seriesDetails: Series;
-  volumesBySeries: Volume[];
 }
 
 const SeriesDetailsPage = () => {
@@ -22,10 +19,10 @@ const SeriesDetailsPage = () => {
   const [series, setSeries] = useState<Series | null>();
   const [volumes, setVolumes] = useState<Volume[] | null>(null);
 
-  const result = useQuery(SERIES_DETAILS, {
+  const result = useQuery<SeriesDetailsResponse>(SERIES_DETAILS, {
     variables: { seriesId: id },
     onError: err => console.log(err),
-    onCompleted: (data: Response) => {
+    onCompleted: (data) => {
       setSeries(data.seriesDetails);
       setVolumes(data.volumesBySeries);
     },
@@ -58,6 +55,8 @@ const SeriesDetailsPage = () => {
       }
 
       <VolumeList volumes={volumes} />
+
+      { series && <AddVolumeForm seriesId={series.id} onSuccess={setVolumes} /> }
     </div>
   )
 }

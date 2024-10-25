@@ -6,11 +6,19 @@ interface UserVolumeListProps {
 }
 
 const UserVolumeList = ({ volumes }: UserVolumeListProps) => {
-  if (!volumes || !volumes.length) return <p>No hay volumenes.</p>
+  if (!volumes || !volumes.length) return <NoVolumes />
 
   return(
     <div className='volume-list'>
       { volumes.map( v => <VolumeCard key={v.id} volume={v.volume} /> ) }
+    </div>
+  )
+}
+
+const NoVolumes = () => {
+  return(
+    <div className="" style={{ padding: "100px 0"}}>
+      <p>No hay volúmenes.</p>
     </div>
   )
 }

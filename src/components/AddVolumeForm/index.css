@@ -1,0 +1,57 @@
+.add-volume-form {
+  padding: 2em;
+  background-color: rgba(0,0,0,0.2);
+  /* width: 500px; */
+  width: fit-content;
+  margin: 5em auto;
+  position: relative;
+}
+
+.add-volume-form input[type="text"] {
+  /* background-color: blue; */
+  padding: 1ch;
+  font-size: 1em;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.add-volume-form input[type="text"]:invalid {
+  background-color: red;
+}
+
+.add-volume-form input[type="number"] {
+  /* background-color: blue; */
+  padding: 1ch;
+  font-size: 1em;
+  border-radius: 4px;
+  width: 10ch;
+}
+
+.add-volume-form button {
+  padding: 1em;
+  width: 50%;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.add-volume-form textarea {
+  resize: none;
+  padding: 1ch;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.add-volume-form .loading-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}

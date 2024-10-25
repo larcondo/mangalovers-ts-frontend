@@ -1,10 +1,10 @@
 .volume-layout {
   margin: 1em auto;
-  max-width: 600px;
+  max-width: 800px;
 }
 
 .volume-layout .cover-section {
-  width: 300px;
+  width: 40%;
   aspect-ratio: 9/16;
 }
 
@@ -15,6 +15,7 @@
 .volume-layout .info-section {
   text-align: left;
   padding: 1em;
+  width: 60%;
 }
 
 .action-buttons-container {

@@ -1,27 +1,23 @@
 import { useQuery } from "@apollo/client";
 import { USER_SERIES } from "../../graphql/queries";
-import { UserSerie } from "../../types";
 import { useState } from "react";
+import { UserSeriesResponse } from "../../graphql/types";
 
 import UserMangaList from "../../components/UserMangaList";
-
-interface UserSeriesResponse {
-  userSeries: UserSerie[];
-}
 
 const UserSeriesPage = () => {
   const [series, setSeries] = useState<UserSeriesResponse | null>();
 
-  const result = useQuery(USER_SERIES, {
+  const result = useQuery<UserSeriesResponse>(USER_SERIES, {
     onError: (err) => console.log(err),
-    onCompleted: (data: UserSeriesResponse) => {
+    onCompleted: (data) => {
       setSeries(data);
     }
   });
 
   return(
     <div>
-      <h1>UserSeries Page</h1>
+      <h1 style={{ padding: "1em 0 0 0"}}>Mis Mangas</h1>
 
       { result.loading
         ? <p>Cargando...</p>

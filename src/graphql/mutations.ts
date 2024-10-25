@@ -1,6 +1,8 @@
 import { gql } from "@apollo/client";
+import { ALL_FRAGMENTS } from "./fragments";
 
 export const ADD_SERIE = gql`
+  ${ALL_FRAGMENTS.Series.basic}
   mutation AddSerie(
     $name: String!,
     $publisher: String!,
@@ -17,10 +19,16 @@ export const ADD_SERIE = gql`
       writer: $writer,
       illustrator: $illustrator
     ) {
-      id
-      name
-      publisher
-      format
+      ...SeriesFieldsBasic
+    }
+  }
+`;
+
+export const CREATE_VOLUME = gql`
+  ${ALL_FRAGMENTS.Volume.complete}
+  mutation AddVolume($number: Int!, $seriesId: String!, $title: String, $sinopsis: String, $urlcover: String) {
+    addVolume(number: $number, seriesId: $seriesId, title: $title, sinopsis: $sinopsis, urlcover: $urlcover) {
+      ...VolumeFieldsComplete
     }
   }
 `;
@@ -38,15 +46,13 @@ export const LOGIN = gql`
 `;
 
 export const USER_ADD_VOLUME = gql`
+  ${ALL_FRAGMENTS.Volume.complete}
   mutation UserAddVolume($volumeId: String!) {
     userAddVolume(volumeId: $volumeId) {
       id
       userHasIt
       volume {
-        number
-        series {
-          name
-        }
+        ...VolumeFieldsComplete
       }
     }
   }
@@ -59,15 +65,13 @@ export const USER_REMOVE_VOLUME = gql`
 `;
 
 export const USER_TOGGLE_READ = gql`
+  ${ALL_FRAGMENTS.Volume.complete}
   mutation UserToggleVolume($volumeId: String!) {
     userToggleVolume(volumeId: $volumeId) {
       id
       userHasIt
       volume {
-        number
-        series {
-          name
-        }
+        ...VolumeFieldsComplete
       }
     }
   }

@@ -50,6 +50,14 @@ export interface VolumeSimple {
   series: Series;
 }
 
+export interface NewVolume {
+  seriesId: string;
+  number: number;
+  title?: string;
+  sinopsis?: string;
+  urlcover?: string;
+}
+
 export interface UserLogged {
   username: string;
   accessToken: string;
@@ -74,4 +82,10 @@ export interface UserSummary {
   volumeQty: number;
   lastVolumes: UserVolume[];
   lastSeries: UserSerie[];
+}
+
+export interface LoadedImage {
+  preview: string;
+  raw: File;
+  name: string;
 }

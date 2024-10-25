@@ -1,0 +1,59 @@
+.image-input-form {
+  width: 300px;
+  position: relative;
+}
+
+.image-placeholder-rectangle {
+  width: 280px;
+  border: 1px solid;
+  aspect-ratio: 10/14;
+}
+
+.image-placeholder-rectangle.change {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* border: 10px solid red; */
+  background-color: rgba(0,0,0,0.3);
+  backdrop-filter: blur(2px);
+  visibility: hidden;
+}
+
+.image-placeholder-rectangle.change:hover {
+  visibility: visible;
+  animation: appear 1s ease 0s forwards;
+  cursor: pointer;
+}
+
+.image-input-form .cover {
+  width: 280px;
+  aspect-ratio: 10/14;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.image-input-form .cover:hover + .image-placeholder-rectangle.change {
+  visibility: visible;
+  /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+  animation: appear 1s ease-out 0s forwards;
+  /* border-color: green; */
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.label-image-uploader {
+  background-color: #646464;
+  width: fit-content;
+  padding: 2ch;
+  cursor: pointer;
+}
+.label-image-uploader:hover {
+  background-color: #545454;
+}
+
+@keyframes appear {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
