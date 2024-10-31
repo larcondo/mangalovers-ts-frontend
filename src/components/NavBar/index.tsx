@@ -1,13 +1,19 @@
 import "./index.css";
-import { Link, useLocation } from "react-router-dom";
-import { useRecoilState } from "recoil";
-import { userAtom } from "../../atoms/user";
+import { useLocation, useNavigate } from "react-router-dom";
+import useLogout from "../../hooks/useLogout";
 
 import NavigationLink from "./NavigationLink";
+import UserSection from "./UserSection";
 
 const NavBar = () => {
   const { pathname } = useLocation();
-  const [user] = useRecoilState(userAtom);
+  const navigate = useNavigate();
+  const { user, logout } = useLogout();
+
+  const onLogout = () => {
+    void logout();
+    navigate("/login");
+  }
 
   return(
     <nav className="nav-bar">
@@ -23,17 +29,9 @@ const NavBar = () => {
           </>
         }
       </section>
-      <section className="login">
-        {
-          user
-            ? <p>{ user.username }</p>
-            : <Link to={"/login"}>Login</Link>
-        }
-      </section>
+      <UserSection user={user} onLogout={onLogout} />
     </nav>
   )
 }
-
-
 
 export default NavBar

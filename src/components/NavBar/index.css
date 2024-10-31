@@ -12,11 +12,18 @@ nav.nav-bar .links {
 
 nav.nav-bar .login {
   background-color: rgba(0,0,0,0.5);
-  padding: 1ch;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 4ch;
   flex: 0.2;
+  position: relative;
+}
+
+nav.nav-bar .login > a {
+  flex-grow: 1;
+  padding: 1ch 0;
+  text-decoration: none;
 }
 
 .navigation-link {
@@ -34,4 +41,42 @@ nav.nav-bar .login {
 .navigation-link.active {
   /* background-color: darkgreen; */
   border-bottom-color: limegreen;
+}
+
+.login .user-button {
+  /* background-color: green; */
+  flex-grow: 1;
+  height: 100%;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.login .user-button:hover {
+  background-color: gray;
+}
+
+.login .submenu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 100%;
+  padding: 1em;
+  background-color: #343434;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  z-index: 2;
+}
+
+.login .submenu p {
+  text-align: left;
+}
+
+.login .submenu button {
+  padding: 2ch;
+  text-wrap: nowrap;
+  width: 100%;
+  cursor: pointer;
 }

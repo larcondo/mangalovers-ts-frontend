@@ -1,5 +1,4 @@
 import "./index.css";
-import { useState } from "react";
 import { LOGIN } from "../../graphql/mutations";
 import { useMutation } from "@apollo/client";
 import { saveToken, saveUserData } from "../../utils/localstorage";
@@ -8,10 +7,11 @@ import { useNavigate } from "react-router-dom";
 import { LoginResponse } from "../../graphql/types";
 import { useSetRecoilState } from "recoil";
 import { userAtom } from "../../atoms/user";
+import useFormInput from "../../hooks/useFormInput";
 
 const LoginPage = () => {
-  const [username, setUsername] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
+  const username = useFormInput("");
+  const password = useFormInput("");
   const setUserData = useSetRecoilState(userAtom)
   const navigate = useNavigate();
 
@@ -29,49 +29,46 @@ const LoginPage = () => {
   });
 
   const clearFields = () => {
-    setUsername("");
-    setPassword("");
+    void username.clean();
+    void password.clean();
   }
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     login({
       variables: {
-        username,
-        password
+        username: username.inputProps.value,
+        password: password.inputProps.value,
       }
     })
   }
 
   return(
-    <div>
+    <div className="login-page">
       <h1>Login Page</h1>
       <form onSubmit={onSubmit} className="login-form">
-          <div className="input-container">
-            <label htmlFor="username">Usuario*:</label>
-            <input
-              type="text"
-              name="username"
-              id="username"
-              value={username}
-              onChange={({ target }) => setUsername(target.value)}
-              placeholder="Usuario..."
-              autoComplete="Lucas"
-            />
-          </div>
+        <div className="input-container">
+          <label htmlFor="username">Usuario* :</label>
+          <input
+            type="text"
+            name="username"
+            id="username"
+            placeholder="Usuario..."
+            {...username.inputProps}
+          />
+        </div>
 
-          <div className="input-container">
-            <label htmlFor="password">Contraseña*:</label>
-            <input
-              type="password"
-              name="password"
-              id="password"
-              value={password}
-              onChange={({ target }) => setPassword(target.value)}
-              placeholder="Contraseña..."
-            />
-          </div>
-          <button type="submit" className="login-button">Ingresar</button>
+        <div className="input-container">
+          <label htmlFor="password">Contraseña* :</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Contraseña..."
+            {...password.inputProps}
+          />
+        </div>
+        <button type="submit" className="login-button">Ingresar</button>
       </form>
     </div>
   )
