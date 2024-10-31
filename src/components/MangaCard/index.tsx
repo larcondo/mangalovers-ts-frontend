@@ -14,7 +14,7 @@ const MangaCard = ({ series }: MangaCardProps) => {
         <div className="manga-cover">
           <CoverImage url={series.urlcover} />
         </div>
-        <p>{ series.name }</p>
+        <p>{ series.name.toUpperCase() }</p>
       </Link>
     </div>
   )

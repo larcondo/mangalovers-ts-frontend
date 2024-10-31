@@ -5,6 +5,8 @@ import { useMutation } from "@apollo/client";
 import { ADD_SERIE } from "../../graphql/mutations";
 import { AddSerieResponse } from "../../graphql/types";
 
+import PageContainer from "../../components/PageContainer";
+
 const initialNewSerie: NewSeries = {
   name: "",
   publisher: "",
@@ -43,7 +45,7 @@ const AddSeriePage = () => {
   }
   
   return(
-    <div>
+    <PageContainer>
       <h1>AddSeriePage Page</h1>
       <form onSubmit={onSubmit} className="flex-column max-w-500 m0-auto form-add-serie" style={{ gap: "1em" }} >
         <input type="text" name="name" id="name" placeholder="Nombre" value={newSerie.name} onChange={(e) => setNewSerie( prev => ({ ...prev, name: e.target.value }))} />
@@ -108,7 +110,7 @@ const AddSeriePage = () => {
           return <p key={s.id}>{ s.name} | { s.publisher } | { s.format }</p>
         })}
       </div>
-    </div>
+    </PageContainer>
   )
 }
 

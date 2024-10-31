@@ -21,9 +21,11 @@ const authLink = setContext((_, { headers, ...context }) => {
 });
 
 
-const client = new ApolloClient({
+export const client = new ApolloClient({
   link: authLink.concat(httpLink),
   cache: new InMemoryCache(),
+  name: "Mangalovers",
+  version: "1.0",
 });
 
 import router from "./router.tsx"

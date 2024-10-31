@@ -28,14 +28,14 @@ export const ALL_VOLUMES = gql`
 export const USER_SERIES = gql`
   ${ALL_FRAGMENTS.Series.noAuthor}
   query UserSeries {
-  userSeries {
-    id
-    userHasIt
-    series {
-      ...SeriesFieldsNoAuthor
+    userSeries {
+      id
+      userHasIt
+      series {
+        ...SeriesFieldsNoAuthor
+      }
     }
   }
-}
 `;
 
 export const USER_VOLUMES = gql`
