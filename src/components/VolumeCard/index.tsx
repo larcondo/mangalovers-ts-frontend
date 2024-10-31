@@ -5,9 +5,11 @@ import CoverImage from "../CoverImage";
 
 interface VolumeCardProps {
   volume: Volume;
+  userHasIt?: boolean;
+  userReadIt?: boolean;
 }
 
-const VolumeCard = ({ volume }: VolumeCardProps) => {
+const VolumeCard = ({ volume, userHasIt = false, userReadIt = false }: VolumeCardProps) => {
   if (!volume) return null
 
   return(
@@ -21,7 +23,12 @@ const VolumeCard = ({ volume }: VolumeCardProps) => {
         </div>
 
         <p className='volume-card-header'>{ volume.series.name.toUpperCase() }</p>
+
       </Link>
+      <div className="volume-card-state flex-column">
+        { userHasIt && <p className="hasit">✓</p> }
+        { userReadIt && <p className="readit">R</p> }
+      </div>
     </div>
   )
 }
