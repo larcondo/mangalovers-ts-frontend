@@ -7,10 +7,6 @@
   flex: 0 1 50%;
 }
 
-.action-button:disabled {
-  background-color: grey;
-}
-
 .action-button.readIt {
   border: 3px solid hsl(120, 100%, 75%);
 }
@@ -29,6 +25,11 @@
   background-color: hsl(271, 76%, 83%);
   border: 3px solid transparent;
   color: #1c1c1c;
+}
+
+.action-button:disabled {
+  background-color: grey;
+  border-color: grey;
 }
 
 .check-symbol {

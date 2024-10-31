@@ -1,0 +1,43 @@
+.user-summary-container {
+  margin-top: 1em;
+}
+
+.user-summary-container .stats-section {
+  width: 300px;
+  margin: 0 auto;
+}
+
+.user-summary-container .manga-section,
+.user-summary-container .volume-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 5em;
+}
+
+.user-summary-container .manga-section .link,
+.user-summary-container .volume-section .link {
+  padding: 1em 2em;
+  border-radius: 100px;
+  border: 3px solid #e3e3e3;
+  cursor: pointer;
+  background-color: transparent;
+  transition: 0.5s background-color;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  text-decoration: none;
+  color: #e3e3e3;
+}
+
+.user-summary-container .manga-section .link:hover,
+.user-summary-container .volume-section .link:hover {
+  background-color: #e3e3e3;
+  color: #1c1c1c;
+  font-weight: bold;
+}
+
+.user-summary-container .manga-section h3,
+.user-summary-container .volume-section h3 {
+  text-align: center;
+  font-size: 1.8em;
+}

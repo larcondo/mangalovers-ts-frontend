@@ -1,14 +1,18 @@
 import "./index.css";
 import { useLoaderData } from "react-router-dom";
-import { SERIES_DETAILS } from "../../graphql/queries";
+import { SERIES_DETAILS, USER_VOLUMES } from "../../graphql/queries";
 import { useQuery } from "@apollo/client";
-import { Series, Volume } from "../../types";
+import { Series, UserVolume, Volume } from "../../types";
 import { useState } from "react";
-import { SeriesDetailsResponse } from "../../graphql/types";
+import { SeriesDetailsResponse, UserVolumesResponse } from "../../graphql/types";
+import { useRecoilState } from "recoil";
+import { userAtom } from "../../atoms/user";
 
+import PageContainer from "../../components/PageContainer";
 import CoverImage from "../../components/CoverImage";
 import VolumeList from "../../components/VolumeList";
 import AddVolumeForm from "../../components/AddVolumeForm";
+import MyStats from "./MyStats";
 
 interface SeriesDetailsParams {
   id: string;
@@ -16,8 +20,10 @@ interface SeriesDetailsParams {
 
 const SeriesDetailsPage = () => {
   const { id } = useLoaderData() as SeriesDetailsParams;
+  const [user] = useRecoilState(userAtom);
   const [series, setSeries] = useState<Series | null>();
   const [volumes, setVolumes] = useState<Volume[] | null>(null);
+  const [userVolumes, setUserVolumes] = useState<UserVolume[] | null>(null);
 
   const result = useQuery<SeriesDetailsResponse>(SERIES_DETAILS, {
     variables: { seriesId: id },
@@ -28,10 +34,19 @@ const SeriesDetailsPage = () => {
     },
   });
 
+  useQuery<UserVolumesResponse>(USER_VOLUMES, {
+    variables: { volumeId: "" },
+    skip: !user,
+    onError: (err) => console.log(err),
+    onCompleted: (data) => {
+      setUserVolumes(data.userVolumes);
+    }
+  });
+
   if (result.loading) return <p>Cargando...</p>
 
   return(
-    <div>
+    <PageContainer>
       <h1>{ series ? series.name : "SeriesDetails Page" }</h1>
 
       { series &&
@@ -54,10 +69,15 @@ const SeriesDetailsPage = () => {
         </div>
       }
 
-      <VolumeList volumes={volumes} />
+      <MyStats id={id} userVolumes={userVolumes} volumes={volumes} />
+
+      { userVolumes
+          ? <VolumeList volumes={volumes} userVolumes={userVolumes} />
+          : <VolumeList volumes={volumes} />
+      }
 
       { series && <AddVolumeForm seriesId={series.id} onSuccess={setVolumes} /> }
-    </div>
+    </PageContainer>
   )
 }
 

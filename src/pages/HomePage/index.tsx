@@ -1,8 +1,10 @@
+import PageContainer from "../../components/PageContainer";
+
 const HomePage = () => {
   return(
-    <div>
+    <PageContainer>
       <h1>Home Page</h1>
-    </div>
+    </PageContainer>
   )
 }
 

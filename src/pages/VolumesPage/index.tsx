@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Volume } from "../../types";
 import { AllVolumesResponse } from "../../graphql/types";
 
+import PageContainer from "../../components/PageContainer";
 import VolumeList from "../../components/VolumeList";
 
 const VolumesPage = () => {
@@ -19,20 +20,19 @@ const VolumesPage = () => {
   });
 
   return(
-    <div>
-      <h1 style={{ padding: "1em" }}>Todos los volúmenes</h1>
+    <PageContainer>
+      <h1>Todos los volúmenes</h1>
+      
       {
         result.loading
           ? <p>Cargando volumenes...</p>
           : <div>
             <h3>{ volQty } volúmenes</h3>
-            {/* { vols && vols.allVolumes.map( v => {
-              return <p key={v.id}>{ v.series.name } | { v.number } | { v.title ?? "Sin titulo" }</p>
-            })} */}
             <VolumeList volumes={vols} />
           </div>
       }
-    </div>
+
+    </PageContainer>
   )
 }
 

@@ -1,5 +1,5 @@
 import "./index.css";
-import { useLoaderData } from "react-router-dom";
+import { Link, useLoaderData } from "react-router-dom";
 import { useQuery, useMutation } from "@apollo/client";
 import { useState } from "react";
 import { useRecoilState } from "recoil";
@@ -16,6 +16,7 @@ import {
 } from "../../graphql/types";
 import { addUserVolumeToCache, removeUserVolumeToCache} from "./cache";
 
+import PageContainer from "../../components/PageContainer";
 import CoverImage from "../../components/CoverImage";
 import ActionUserVolume from "./ActionUserVolume";
 
@@ -99,7 +100,7 @@ const VolumeDetailsPage = () => {
   if (result.loading || resultAuth.loading) return <p>Cargando...</p>
 
   return(
-    <div>
+    <PageContainer>
       <h1>Detalles del Volumen</h1>
       { volume &&
         <div className="flex-row volume-layout">
@@ -107,7 +108,7 @@ const VolumeDetailsPage = () => {
             <CoverImage url={volume.urlcover} />
           </div>
           <div className="info-section">
-            <h2>#{ volume.number} { volume.series.name }</h2>
+            <h2>#{ volume.number} <Link to={`/series/${volume.series.id}`}>{ volume.series.name }</Link></h2>
             <h3>{ volume.title ?? "<No tiene título>" }</h3>
             <p>Editorial: { volume.series.publisher }</p>
             <p>Formato: { volume.series.format }</p>
@@ -118,17 +119,12 @@ const VolumeDetailsPage = () => {
                 loading={tLoading || aLoading || rLoading}
               />
             }
-            { user && !uVol && <p>No lo tengo</p> }
-            { uVol && <p>{ uVol.userHasIt ? "Leido" : "No leido" }</p> }
-            { tLoading && <p>mutando...</p> }
-            { aLoading && <p>agregando...</p> }
-            { rLoading && <p>quitando...</p> }
 
             <p>{ volume.sinopsis ?? "<No tiene sinopsis>" }</p>
           </div>
         </div>
       }
-    </div>
+    </PageContainer>
   )
 }
 

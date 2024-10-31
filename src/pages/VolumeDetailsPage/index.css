@@ -18,6 +18,15 @@
   width: 60%;
 }
 
+.volume-layout .info-section a {
+  color: initial;
+  text-decoration: none;
+}
+
+.volume-layout .info-section a:hover {
+  color: #c3c3ff;
+}
+
 .action-buttons-container {
   padding: 1em 0;
   justify-content: space-between;

@@ -1,11 +1,15 @@
+import "./index.css";
 import { useState } from "react";
 import { useQuery } from "@apollo/client";
 import { USER_SUMMARY } from "../../graphql/queries";
 import { UserSummary } from "../../types";
 import { UserSummaryResponse } from "../../graphql/types";
+import { Link } from "react-router-dom";
 
+import PageContainer from "../../components/PageContainer";
 import UserMangaList from "../../components/UserMangaList";
 import UserVolumeList from "../../components/UserVolumeList";
+import StatValue from "../../components/StatValue";
 
 const UserSummaryPage = () => {
   const [summary, setSummary] = useState<UserSummary|null>(null);
@@ -18,25 +22,34 @@ const UserSummaryPage = () => {
   });
 
   return(
-    <div style={{ paddingBottom: "5em"}}>
-      <h1 style={{ padding: "1em" }}>Mi colección</h1>
+    <PageContainer>
+      <h1>Mi colección</h1>
 
       { result.loading
           ? <p>Cargando...</p>
-          : <div>
-            { summary && <h3 className="flex-row justify-evenly"><span>{summary.seriesQty} series</span> <span>{ summary.volumeQty } volumenes</span></h3> }
-            <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-              <h3 style={{ textAlign: "center", fontSize: "1.8em" }}>Series</h3>
-              { summary && <UserMangaList series={summary.lastSeries} /> }
-            </div>
-            <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-              <h3 style={{ textAlign: "center", fontSize: "1.8em" }}>Volumenes</h3>
-              { summary && <UserVolumeList volumes={summary.lastVolumes} /> }
-            </div>
+          : <div className="user-summary-container">
+            { summary &&
+              <>
+                <div className="flex-row justify-around stats-section">
+                  <StatValue text="Series" value={ summary.seriesQty } />
+                  <StatValue text="Volumenes" value={ summary.volumeQty } />
+                </div>
+                <section className="manga-section">
+                  <h3>Series</h3>
+                  <UserMangaList series={summary.lastSeries} />
+                  <Link to={"/user/series"} className="link">Ver todas</Link>
+                </section>
+                <section className="volume-section">
+                  <h3>Volumenes</h3>
+                  <UserVolumeList volumes={summary.lastVolumes} />  
+                  <Link to={"/user/volumes"} className="link">Ver todos</Link>
+                </section>
+              </>
+            }
           </div>
       }
 
-    </div>
+    </PageContainer>
   )
 }
 
