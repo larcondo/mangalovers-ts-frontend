@@ -2,8 +2,12 @@ import { gql } from "@apollo/client";
 
 export const AUTHOR_FIELDS_COMPLETE = gql`
   fragment AuthorFieldsComplete on Author {
-    writer
-    illustrator
+    writer {
+      name
+    }
+    illustrator {
+      name
+    }
   }
 `;
 
@@ -12,10 +16,14 @@ export const SERIES_FIELDS_COMPLETE = gql`
   fragment SeriesFieldsComplete on Series {
     id
     name
-    publisher
-    format
-    urlcover
-    volumeQty
+    publisher {
+      name
+    }
+    printFormat {
+      name
+    }
+    urlCover
+    isSingleVolume
     author {
       ...AuthorFieldsComplete
     }
@@ -26,8 +34,12 @@ export const SERIES_FIELDS_BASIC = gql`
   fragment SeriesFieldsBasic on Series {
     id
     name
-    publisher
-    format
+    publisher {
+      name
+    }
+    printFormat {
+      name
+    }
   }
 `;
 
@@ -35,10 +47,14 @@ export const SERIES_FIELDS_NO_AUTHOR = gql`
   fragment SeriesFieldsNoAuthor on Series {
     id
     name
-    publisher
-    format
-    urlcover
-    volumeQty
+    publisher {
+      name
+    }
+    printFormat {
+      name
+    }
+    urlCover
+    isSingleVolume
   }
 `;
 
@@ -47,21 +63,20 @@ export const VOLUME_FIELDS_BASIC = gql`
     id
     number
     title
-    sinopsis
-    urlcover
+    synopsis
+    urlCover
   }
 `;
 
 export const VOLUME_FIELDS_COMPLETE = gql`
-  ${SERIES_FIELDS_COMPLETE}
   fragment VolumeFieldsComplete on Volume {
     id
     number
     title
-    sinopsis
-    urlcover
+    synopsis
+    urlCover
     series {
-      ...SeriesFieldsComplete
+      name
     }
   }
 `;
@@ -89,5 +104,5 @@ export const ALL_FRAGMENTS = {
   },
   Pagination: {
     complete: PAGINATION_FIELDS_COMPLETE,
-  }
-}
+  },
+};

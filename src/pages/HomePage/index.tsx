@@ -1,11 +1,11 @@
-import PageContainer from "../../components/PageContainer";
+import PageContainer from "@components/PageContainer";
 
 const HomePage = () => {
-  return(
+  return (
     <PageContainer>
       <h1>Home Page</h1>
     </PageContainer>
-  )
-}
+  );
+};
 
 export default HomePage;

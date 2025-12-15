@@ -30,7 +30,6 @@ export const USER_SERIES = gql`
   query UserSeries {
     userSeries {
       id
-      userHasIt
       series {
         ...SeriesFieldsNoAuthor
       }
@@ -43,7 +42,6 @@ export const USER_VOLUMES = gql`
   query UserVolumes($volumeId: String!) {
     userVolumes(volumeId: $volumeId) {
       id
-      userHasIt
       volume {
         ...VolumeFieldsComplete
       }
@@ -56,7 +54,6 @@ export const USER_VOLUMES_BY_ID = gql`
   query UserVolumesById($volumeId: String!) {
     userVolumes(volumeId: $volumeId) {
       id
-      userHasIt
       volume {
         ...VolumeFieldsComplete
       }
@@ -73,7 +70,6 @@ export const USER_SUMMARY = gql`
       volumeQty
       lastVolumes {
         id
-        userHasIt
         volume {
           ...VolumeFieldsBasic
           series {
@@ -83,7 +79,6 @@ export const USER_SUMMARY = gql`
       }
       lastSeries {
         id
-        userHasIt
         series {
           ...SeriesFieldsNoAuthor
         }
@@ -103,7 +98,7 @@ export const SERIES_DETAILS = gql`
       ...VolumeFieldsComplete
     }
   }
-`
+`;
 
 export const VOLUME_DETAILS = gql`
   ${ALL_FRAGMENTS.Volume.basic}

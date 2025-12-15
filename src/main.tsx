@@ -3,11 +3,18 @@ import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
 import "./index.css";
 import { RecoilRoot } from "recoil";
-import { ApolloClient, ApolloProvider, createHttpLink, InMemoryCache } from "@apollo/client";
+import {
+  ApolloClient,
+  ApolloProvider,
+  createHttpLink,
+  InMemoryCache,
+} from "@apollo/client";
 import { setContext } from "@apollo/client/link/context";
-import { getToken } from "./utils/token.ts";
+import { getToken } from "@utils/token.ts";
 
-const httpLink = createHttpLink({ uri: import.meta.env.VITE_APOLLO_SERVER_URL });
+const httpLink = createHttpLink({
+  uri: import.meta.env.VITE_APOLLO_SERVER_URL,
+});
 
 const authLink = setContext((_, { headers, ...context }) => {
   const token = getToken();
@@ -17,9 +24,8 @@ const authLink = setContext((_, { headers, ...context }) => {
       authorization: token ? `Bearer ${token}` : null,
     },
     ...context,
-  }
+  };
 });
-
 
 export const client = new ApolloClient({
   link: authLink.concat(httpLink),
@@ -28,7 +34,7 @@ export const client = new ApolloClient({
   version: "1.0",
 });
 
-import router from "./router.tsx"
+import router from "./router.tsx";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -37,5 +43,5 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <RouterProvider router={router} />
       </ApolloProvider>
     </RecoilRoot>
-  </React.StrictMode>,
-)
+  </React.StrictMode>
+);

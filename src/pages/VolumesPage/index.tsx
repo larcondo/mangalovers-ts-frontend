@@ -1,11 +1,11 @@
 import { ALL_VOLUMES } from "../../graphql/queries";
 import { useQuery } from "@apollo/client";
 import { useState } from "react";
-import { Volume } from "../../types";
-import { AllVolumesResponse } from "../../graphql/types";
+import { Volume } from "@/types";
+import { AllVolumesResponse } from "@graphql/types";
 
-import PageContainer from "../../components/PageContainer";
-import VolumeList from "../../components/VolumeList";
+import PageContainer from "@components/PageContainer";
+import VolumeList from "@components/VolumeList";
 
 const VolumesPage = () => {
   const [vols, setVols] = useState<Volume[] | null>(null);
@@ -16,24 +16,23 @@ const VolumesPage = () => {
     onCompleted: (data) => {
       setVols(data.allVolumes);
       setVolQty(data.volumeQty);
-    }
+    },
   });
 
-  return(
+  return (
     <PageContainer>
       <h1>Todos los volúmenes</h1>
-      
-      {
-        result.loading
-          ? <p>Cargando volumenes...</p>
-          : <div>
-            <h3>{ volQty } volúmenes</h3>
-            <VolumeList volumes={vols} />
-          </div>
-      }
 
+      {result.loading ? (
+        <p>Cargando volumenes...</p>
+      ) : (
+        <div>
+          <h3>{volQty} volúmenes</h3>
+          <VolumeList volumes={vols} />
+        </div>
+      )}
     </PageContainer>
-  )
-}
+  );
+};
 
 export default VolumesPage;

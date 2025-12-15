@@ -1,28 +1,39 @@
+export interface Artist {
+  name: string;
+}
+
+export interface Publisher {
+  name: string;
+}
+
+export interface PrintFormat {
+  name: string;
+  description?: string;
+}
+
 export interface Author {
-  writer?: string;
-  illustrator: string;
+  writer: Artist;
+  illustrator: Artist;
 }
 
 export interface Series {
   id: string;
   name: string;
-  publisher: string;
+  publisher: Publisher;
   author: Author;
-  format: string;
-  urlcover?: string;
-  singleVolume: boolean;
-  volumeQty: number;
+  printFormat: PrintFormat;
+  urlCover?: string;
+  isSingleVolume: boolean;
 }
 
 export interface NewSeries {
   name: string;
-  publisher: string;
-  writer: string;
-  illustrator: string;
-  format: string;
-  urlcover?: string;
-  singleVolume: boolean;
-  volumeQty: number;
+  publisherId: string;
+  writerId: string;
+  illustratorId: string;
+  printFormatId: string;
+  urlCover?: string;
+  isSingleVolume?: boolean;
 }
 
 export interface Pagination {
@@ -38,8 +49,9 @@ export interface Volume {
   id: string;
   number: number;
   title?: string;
-  sinopsis?: string;
-  urlcover?: string;
+  synopsis?: string;
+  urlCover?: string;
+  publicationDate?: Date;
   series: Series;
 }
 
@@ -54,8 +66,9 @@ export interface NewVolume {
   seriesId: string;
   number: number;
   title?: string;
-  sinopsis?: string;
-  urlcover?: string;
+  synopsis?: string;
+  urlCover?: string;
+  publicationDate?: Date;
 }
 
 export interface UserLogged {
@@ -67,13 +80,13 @@ export type UserLoggedSimple = Omit<UserLogged, "accessToken">;
 
 export interface UserSerie {
   id: string;
-  userHasIt: boolean;
+  // userHasIt: boolean;
   series: Series;
 }
 
 export interface UserVolume {
   id: string;
-  userHasIt: boolean;
+  // userHasIt: boolean;
   volume: Volume;
 }
 

@@ -1,4 +1,12 @@
-import { Pagination, Series, UserLogged, UserSerie, UserSummary, UserVolume, Volume } from "../types";
+import {
+  Pagination,
+  Series,
+  UserLogged,
+  UserSerie,
+  UserSummary,
+  UserVolume,
+  Volume,
+} from "@/types";
 
 // QUERIES
 export interface AllSeriesResponse {

@@ -1,5 +1,5 @@
-import ActionButton from "../../components/ActionButton";
-import { UserVolume } from "../../types";
+import ActionButton from "@components/ActionButton";
+import { UserVolume } from "@/types";
 
 interface ActionUserVolumeProps {
   userVolume: UserVolume | null;
@@ -8,21 +8,32 @@ interface ActionUserVolumeProps {
   loading?: boolean;
 }
 
-const ActionUserVolume = ({ userVolume, tH, tW, loading = false }: ActionUserVolumeProps) => {
-  return(
+const ActionUserVolume = ({
+  userVolume,
+  tH,
+  tW,
+  loading = false,
+}: ActionUserVolumeProps) => {
+  return (
     <div className="flex-row action-buttons-container">
-      { !userVolume
-          ? <>
-            <ActionButton onClick={tW} type="wanted" disabled={loading} />
-            <ActionButton onClick={tH} type="readIt" disabled={loading} />
-          </>
-          : <>
-            <ActionButton active onClick={tW} type="wanted" disabled={loading} />
-            <ActionButton onClick={tH} active={userVolume.userHasIt} type="readIt" disabled={loading} />
-          </>
-      }
+      {!userVolume ? (
+        <>
+          <ActionButton onClick={tW} type="wanted" disabled={loading} />
+          <ActionButton onClick={tH} type="readIt" disabled={loading} />
+        </>
+      ) : (
+        <>
+          <ActionButton active onClick={tW} type="wanted" disabled={loading} />
+          {/* <ActionButton
+            onClick={tH}
+            active={userVolume.userHasIt}
+            type="readIt"
+            disabled={loading}
+          /> */}
+        </>
+      )}
     </div>
-  )
-}
+  );
+};
 
 export default ActionUserVolume;

@@ -1,6 +1,6 @@
 import "./index.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import useLogout from "../../hooks/useLogout";
+import useLogout from "@hooks/useLogout";
 
 import NavigationLink from "./NavigationLink";
 import UserSection from "./UserSection";
@@ -13,25 +13,41 @@ const NavBar = () => {
   const onLogout = () => {
     void logout();
     navigate("/login");
-  }
+  };
 
-  return(
+  return (
     <nav className="nav-bar">
       <section className="links">
         <NavigationLink path="/" text="Home" currentPath={pathname} />
         <NavigationLink path="/series" text="Series" currentPath={pathname} />
-        <NavigationLink path="/volumes" text="Volumenes" currentPath={pathname} />
-        { user &&
+        <NavigationLink
+          path="/volumes"
+          text="Volumenes"
+          currentPath={pathname}
+        />
+        {user && (
           <>
-            <NavigationLink path="/user/series" text="Mis Series" currentPath={pathname} />
-            <NavigationLink path="/user/volumes" text="Mis Volumenes" currentPath={pathname} />
-            <NavigationLink path="/user/summary" text="Mi Colección" currentPath={pathname} />
+            <NavigationLink
+              path="/user/series"
+              text="Mis Series"
+              currentPath={pathname}
+            />
+            <NavigationLink
+              path="/user/volumes"
+              text="Mis Volumenes"
+              currentPath={pathname}
+            />
+            <NavigationLink
+              path="/user/summary"
+              text="Mi Colección"
+              currentPath={pathname}
+            />
           </>
-        }
+        )}
       </section>
       <UserSection user={user} onLogout={onLogout} />
     </nav>
-  )
-}
+  );
+};
 
-export default NavBar
+export default NavBar;

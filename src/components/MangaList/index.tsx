@@ -1,6 +1,6 @@
 import "./index.css";
-import { Series } from "../../types";
-import MangaCard from "../MangaCard";
+import { Series } from "@/types";
+import MangaCard from "@components/MangaCard";
 
 interface MangaListProps {
   series: Series[] | null;
@@ -8,19 +8,17 @@ interface MangaListProps {
 }
 
 const MangaList = ({ series, loading }: MangaListProps) => {
-  if (!series) return null
+  if (!series) return null;
 
-  if (loading) return <p>Cargando series...</p>
+  if (loading) return <p>Cargando series...</p>;
 
-  return(
+  return (
     <div className="manga-list">
-      {
-        series.map( s => {
-          return <MangaCard key={s.id} series={s} />
-        })
-      }
+      {series.map((s) => {
+        return <MangaCard key={s.id} series={s} />;
+      })}
     </div>
-  )
-}
+  );
+};
 
-export default MangaList
+export default MangaList;
