@@ -39,7 +39,7 @@ export const USER_SERIES = gql`
 
 export const USER_VOLUMES = gql`
   ${ALL_FRAGMENTS.Volume.complete}
-  query UserVolumes($volumeId: String!) {
+  query UserVolumes($volumeId: ID!) {
     userVolumes(volumeId: $volumeId) {
       id
       volume {
@@ -51,7 +51,7 @@ export const USER_VOLUMES = gql`
 
 export const USER_VOLUMES_BY_ID = gql`
   ${ALL_FRAGMENTS.Volume.complete}
-  query UserVolumesById($volumeId: String!) {
+  query UserVolumesById($volumeId: ID!) {
     userVolumes(volumeId: $volumeId) {
       id
       volume {
@@ -90,7 +90,7 @@ export const USER_SUMMARY = gql`
 export const SERIES_DETAILS = gql`
   ${ALL_FRAGMENTS.Series.complete}
   ${ALL_FRAGMENTS.Volume.complete}
-  query SeriesDetails($seriesId: String!) {
+  query SeriesDetails($seriesId: ID!) {
     seriesDetails(seriesId: $seriesId) {
       ...SeriesFieldsComplete
     }
@@ -103,7 +103,7 @@ export const SERIES_DETAILS = gql`
 export const VOLUME_DETAILS = gql`
   ${ALL_FRAGMENTS.Volume.basic}
   ${ALL_FRAGMENTS.Series.basic}
-  query VolumeDetails($volumeId: String!) {
+  query VolumeDetails($volumeId: ID!) {
     volumeDetails(volumeId: $volumeId) {
       ...VolumeFieldsBasic
       series {

@@ -4,10 +4,7 @@ import { SERIES_DETAILS, USER_VOLUMES } from "@graphql/queries";
 import { useQuery } from "@apollo/client";
 import { Series, UserVolume, Volume } from "@/types";
 import { useState } from "react";
-import {
-  SeriesDetailsResponse,
-  UserVolumesResponse,
-} from "../../graphql/types";
+import { SeriesDetailsResponse, UserVolumesResponse } from "@graphql/types";
 import { useRecoilState } from "recoil";
 import { userAtom } from "@atoms/user";
 
