@@ -1,17 +1,11 @@
 import "./index.css";
 import { useLoaderData } from "react-router-dom";
-import { SERIES_DETAILS, USER_VOLUMES } from "@graphql/queries";
-import { useQuery } from "@apollo/client";
-import { Series, UserVolume, Volume } from "@/types";
-import { useState } from "react";
-import { SeriesDetailsResponse, UserVolumesResponse } from "@graphql/types";
-import { useRecoilState } from "recoil";
-import { userAtom } from "@atoms/user";
+import useSeriesDetails from "@hooks/useSeriesDetails";
+import useUserVolumes from "@hooks/useUserVolumes";
 
 import PageContainer from "@components/PageContainer";
 import CoverImage from "@components/CoverImage";
 import VolumeList from "@components/VolumeList";
-import AddVolumeForm from "@components/AddVolumeForm";
 import MyStats from "./MyStats";
 
 interface SeriesDetailsParams {
@@ -20,30 +14,18 @@ interface SeriesDetailsParams {
 
 const SeriesDetailsPage = () => {
   const { id } = useLoaderData() as SeriesDetailsParams;
-  const [user] = useRecoilState(userAtom);
-  const [series, setSeries] = useState<Series | null>();
-  const [volumes, setVolumes] = useState<Volume[] | null>(null);
-  const [userVolumes, setUserVolumes] = useState<UserVolume[] | null>(null);
+  const { data, loading, error } = useSeriesDetails({ seriesId: id });
+  const resultado = useUserVolumes({ seriesId: id });
 
-  const result = useQuery<SeriesDetailsResponse>(SERIES_DETAILS, {
-    variables: { seriesId: id },
-    onError: (err) => console.log(err),
-    onCompleted: (data) => {
-      setSeries(data.seriesDetails);
-      setVolumes(data.volumesBySeries);
-    },
-  });
+  if (loading) return <p>Cargando...</p>;
 
-  useQuery<UserVolumesResponse>(USER_VOLUMES, {
-    variables: { volumeId: "" },
-    skip: !user,
-    onError: (err) => console.log(err),
-    onCompleted: (data) => {
-      setUserVolumes(data.userVolumes);
-    },
-  });
+  if (error)
+    return (
+      <p>Lo sentimos, hubo un error al obtener los detalles de la serie.</p>
+    );
 
-  if (result.loading) return <p>Cargando...</p>;
+  const series = data?.seriesDetails;
+  const volumes = data?.volumesBySeries;
 
   return (
     <PageContainer>
@@ -55,26 +37,27 @@ const SeriesDetailsPage = () => {
             {series.urlCover && <CoverImage url={series.urlCover} />}
           </div>
           <div className="info-section">
-            {/* <h1>{ series.name }</h1> */}
             <h2>Editorial: {series.publisher.name}</h2>
             <h3>Formato: {series.printFormat.name}</h3>
 
-            {series.isSingleVolume ? <p>Tomo único</p> : <p>X volumenes</p>}
+            {series.isSingleVolume && <p>Tomo único</p>}
             <p>Guion: {series.author.writer.name}</p>
             <p>Dibujo: {series.author.illustrator.name}</p>
           </div>
         </div>
       )}
 
-      <MyStats id={id} userVolumes={userVolumes} volumes={volumes} />
+      {volumes && !resultado.data && <VolumeList volumes={volumes} />}
 
-      {userVolumes ? (
-        <VolumeList volumes={volumes} userVolumes={userVolumes} />
-      ) : (
-        <VolumeList volumes={volumes} />
+      {volumes && resultado.data && (
+        <>
+          <MyStats userVolumes={resultado.data.userVolumes} volumes={volumes} />
+          <VolumeList
+            volumes={volumes}
+            userVolumes={resultado.data.userVolumes}
+          />
+        </>
       )}
-
-      {series && <AddVolumeForm seriesId={series.id} onSuccess={setVolumes} />}
     </PageContainer>
   );
 };

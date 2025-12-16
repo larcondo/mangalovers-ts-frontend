@@ -39,8 +39,8 @@ export const USER_SERIES = gql`
 
 export const USER_VOLUMES = gql`
   ${ALL_FRAGMENTS.Volume.complete}
-  query UserVolumes($volumeId: ID!) {
-    userVolumes(volumeId: $volumeId) {
+  query UserVolumes($seriesId: ID!) {
+    userVolumes(seriesId: $seriesId) {
       id
       volume {
         ...VolumeFieldsComplete
