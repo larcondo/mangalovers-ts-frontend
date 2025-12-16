@@ -26,8 +26,20 @@ export const ADD_SERIE = gql`
 
 export const CREATE_VOLUME = gql`
   ${ALL_FRAGMENTS.Volume.complete}
-  mutation AddVolume($number: Int!, $seriesId: String!, $title: String, $sinopsis: String, $urlcover: String) {
-    addVolume(number: $number, seriesId: $seriesId, title: $title, sinopsis: $sinopsis, urlcover: $urlcover) {
+  mutation AddVolume(
+    $number: Int!,
+    $seriesId: String!,
+    $title: String,
+    $sinopsis: String,
+    $urlcover: String
+  ) {
+    addVolume(
+      number: $number,
+      seriesId: $seriesId,
+      title: $title,
+      sinopsis: $sinopsis,
+      urlcover: $urlcover
+    ) {
       ...VolumeFieldsComplete
     }
   }
@@ -47,10 +59,9 @@ export const LOGIN = gql`
 
 export const USER_ADD_VOLUME = gql`
   ${ALL_FRAGMENTS.Volume.complete}
-  mutation UserAddVolume($volumeId: String!) {
+  mutation UserAddVolume($volumeId: ID!) {
     userAddVolume(volumeId: $volumeId) {
       id
-      userHasIt
       volume {
         ...VolumeFieldsComplete
       }

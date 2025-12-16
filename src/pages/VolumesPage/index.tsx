@@ -1,34 +1,23 @@
-import { ALL_VOLUMES } from "../../graphql/queries";
-import { useQuery } from "@apollo/client";
-import { useState } from "react";
-import { Volume } from "@/types";
-import { AllVolumesResponse } from "@graphql/types";
+import useAllVolumes from "@hooks/useAllVolumes";
 
 import PageContainer from "@components/PageContainer";
 import VolumeList from "@components/VolumeList";
 
 const VolumesPage = () => {
-  const [vols, setVols] = useState<Volume[] | null>(null);
-  const [volQty, setVolQty] = useState<number | null>(null);
-
-  const result = useQuery<AllVolumesResponse>(ALL_VOLUMES, {
-    onError: (error) => console.log(error),
-    onCompleted: (data) => {
-      setVols(data.allVolumes);
-      setVolQty(data.volumeQty);
-    },
-  });
+  const { data, loading, error } = useAllVolumes();
 
   return (
     <PageContainer>
       <h1>Todos los volúmenes</h1>
 
-      {result.loading ? (
-        <p>Cargando volumenes...</p>
-      ) : (
-        <div>
-          <h3>{volQty} volúmenes</h3>
-          <VolumeList volumes={vols} />
+      {loading && <p>Cargando volumenes...</p>}
+
+      {error && <p>Lo sentimos, hubo un error al obtener los volumenes.</p>}
+
+      {data && !error && (
+        <div className="m0-auto">
+          <h3>{data.volumeQty} volúmenes</h3>
+          <VolumeList volumes={data.allVolumes} />
         </div>
       )}
     </PageContainer>

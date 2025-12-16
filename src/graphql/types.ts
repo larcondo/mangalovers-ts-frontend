@@ -15,6 +15,10 @@ export interface AllSeriesResponse {
   seriesPagination: Pagination;
 }
 
+export interface AllSeriesVar {
+  page: number;
+}
+
 export interface AllVolumesResponse {
   volumeQty: number;
   allVolumes: Volume[];
