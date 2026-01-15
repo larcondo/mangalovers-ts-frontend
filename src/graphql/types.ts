@@ -6,6 +6,7 @@ import {
   UserSummary,
   UserVolume,
   Volume,
+  SearchResults,
 } from "@/types";
 
 // QUERIES
@@ -52,6 +53,22 @@ export interface VolumeDetailsResponse {
 export interface VolumeDetailsWithAuthResponse {
   userVolumes: UserVolume[];
   volumeDetails: Volume;
+}
+
+export interface SearchVar {
+  query: string;
+}
+
+export interface SearchArtistsResponse {
+  searchArtists: SearchResults[];
+}
+
+export interface SearchPublishersResponse {
+  searchPublishers: SearchResults[];
+}
+
+export interface SearchPrintFormatsResponse {
+  searchPrintFormats: SearchResults[];
 }
 
 // MUTATION

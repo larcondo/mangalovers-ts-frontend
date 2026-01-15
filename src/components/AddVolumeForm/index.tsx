@@ -6,7 +6,7 @@ import { NewVolume, LoadedImage, Volume } from "@/types";
 import { CreateVolumeResponse, SeriesDetailsResponse } from "@/graphql/types";
 
 import ImageInput from "../ImageInput";
-import { SERIES_DETAILS } from "../../graphql/queries";
+import { SERIES_DETAILS } from "@graphql/queries";
 
 const initialVolume: NewVolume = {
   number: 1,

@@ -1,114 +1,27 @@
 import "./index.css";
 import { Link, useLoaderData } from "react-router-dom";
-import { useQuery, useMutation } from "@apollo/client";
-import { useState } from "react";
-import { useRecoilState } from "recoil";
-import { userAtom } from "@atoms/user";
-import { VOLUME_DETAILS, USER_VOLUMES_BY_ID } from "@graphql/queries";
-import {
-  USER_ADD_VOLUME,
-  USER_REMOVE_VOLUME,
-  USER_TOGGLE_READ,
-} from "@graphql/mutations";
-import { UserVolume, Volume } from "@/types";
-import {
-  UserVolumesByIdResponse,
-  VolumeDetailsResponse,
-  UserAddVolumeResponse,
-  UserRemoveVolumeResponse,
-  UserToggleReadResponse,
-} from "@graphql/types";
-import { addUserVolumeToCache, removeUserVolumeToCache } from "./cache";
+import useVolumeDetails from "@hooks/useVolumeDetails";
 
 import PageContainer from "@components/PageContainer";
 import CoverImage from "@components/CoverImage";
-import ActionUserVolume from "./ActionUserVolume";
+import UserVolumeSection from "./UserVolumeSection";
 
 interface VolumeDetailsParams {
   id: string;
 }
 
 const VolumeDetailsPage = () => {
-  const [user] = useRecoilState(userAtom);
   const { id } = useLoaderData() as VolumeDetailsParams;
-  const [volume, setVolume] = useState<Volume | null>(null);
-  const [uVol, setUVol] = useState<UserVolume | null>(null);
+  const { data, loading, error } = useVolumeDetails({ volumeId: id });
 
-  const result = useQuery<VolumeDetailsResponse>(VOLUME_DETAILS, {
-    variables: { volumeId: id },
-    // skip: user !== null,
-    onError: (err) => console.log(err.message),
-    onCompleted: (data) => {
-      setVolume(data.volumeDetails);
-    },
-  });
+  if (loading) return <p>Cargando...</p>;
 
-  const resultAuth = useQuery<UserVolumesByIdResponse>(USER_VOLUMES_BY_ID, {
-    variables: { volumeId: id },
-    skip: !user,
-    onError: (err) => console.log(err.message),
-    onCompleted: (data) => {
-      setUVol(data.userVolumes[0]);
-    },
-  });
+  if (error)
+    return (
+      <p>Lo sentimos, hubo un error al obtener la información del volumen.</p>
+    );
 
-  const [addVol, { loading: aLoading }] = useMutation<UserAddVolumeResponse>(
-    USER_ADD_VOLUME,
-    {
-      onError: (err) => console.log(err),
-      onCompleted: (data) => {
-        setUVol(data.userAddVolume);
-      },
-      update(cache, { data }) {
-        if (data) {
-          void addUserVolumeToCache(cache, data, id);
-        }
-      },
-    }
-  );
-
-  const [remVol, { loading: rLoading }] = useMutation<UserRemoveVolumeResponse>(
-    USER_REMOVE_VOLUME,
-    {
-      onError: (err) => console.log(err),
-      onCompleted: (data) => {
-        if (data) setUVol(null);
-      },
-      update(cache, { data }) {
-        if (data) {
-          void removeUserVolumeToCache(cache, data, id);
-        }
-      },
-    }
-  );
-
-  const [toggleRead, { loading: tLoading }] =
-    useMutation<UserToggleReadResponse>(USER_TOGGLE_READ, {
-      onError: (err) => console.log(err),
-      onCompleted: (data) => {
-        setUVol(data.userToggleVolume);
-      },
-    });
-
-  const toggleWantIt = () => {
-    if (!volume) return;
-    if (!uVol) {
-      // console.log("por agregar...");
-      addVol({ variables: { volumeId: volume.id } });
-    } else {
-      // console.log("por quiter...");
-      remVol({ variables: { volumeId: volume.id } });
-    }
-  };
-
-  const toggleHasIt = () => {
-    if (!volume) return;
-    toggleRead({
-      variables: { volumeId: volume.id },
-    });
-  };
-
-  if (result.loading || resultAuth.loading) return <p>Cargando...</p>;
+  const volume = data?.volumeDetails;
 
   return (
     <PageContainer>
@@ -128,16 +41,10 @@ const VolumeDetailsPage = () => {
             <h3>{volume.title ?? "<No tiene título>"}</h3>
             <p>Editorial: {volume.series.publisher.name}</p>
             <p>Formato: {volume.series.printFormat.name}</p>
-            {user && (
-              <ActionUserVolume
-                userVolume={uVol}
-                tH={toggleHasIt}
-                tW={toggleWantIt}
-                loading={tLoading || aLoading || rLoading}
-              />
-            )}
 
             <p>{volume.synopsis ?? "<No tiene sinopsis>"}</p>
+
+            <UserVolumeSection volumeId={id} />
           </div>
         </div>
       )}

@@ -102,3 +102,8 @@ export interface LoadedImage {
   raw: File;
   name: string;
 }
+
+export type SearchResults = {
+  id: string;
+  name: string;
+};
