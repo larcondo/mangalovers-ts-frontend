@@ -7,23 +7,30 @@ import { newSeriesAtom } from "@atoms/newSeries";
 import SearchInput from "@components/SearchInput";
 import { SearchResults } from "@/types";
 
-const SearchPublisher = () => {
-  const [searchPublisher, setSearchPublisher] = useState("");
+interface SearchPublisherProps {
+  searchValue: string;
+  setSearchValue: React.Dispatch<React.SetStateAction<string>>;
+}
+
+const SearchPublisher = ({
+  searchValue,
+  setSearchValue,
+}: SearchPublisherProps) => {
   const [isSelected, setIsSelected] = useState(false);
   const setNewSeries = useSetRecoilState(newSeriesAtom);
 
-  const debouncedPublisher = useDebounce(searchPublisher, 1000);
+  const debouncedPublisher = useDebounce(searchValue, 1000);
 
   const { data, loading } = useSearchPublishers(debouncedPublisher);
 
   const handleSelect = (value: SearchResults) => {
-    setSearchPublisher(value.name);
+    setSearchValue(value.name);
     setNewSeries((prev) => ({ ...prev, publisherId: value.id }));
     setIsSelected(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchPublisher(e.target.value);
+    setSearchValue(e.target.value);
     setIsSelected(false);
   };
 
@@ -32,7 +39,7 @@ const SearchPublisher = () => {
       <SearchInput
         id="search-publisher"
         label="Editorial"
-        value={searchPublisher}
+        value={searchValue}
         onChange={handleChange}
         onSelect={handleSelect}
         loading={loading && !isSelected}

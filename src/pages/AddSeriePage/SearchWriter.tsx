@@ -7,23 +7,27 @@ import { SearchResults } from "@/types";
 
 import SearchInput from "@components/SearchInput";
 
-const SearchWriter = () => {
-  const [searchArtist, setSearchArtist] = useState("");
+interface SearchWriterProps {
+  searchValue: string;
+  setSearchValue: React.Dispatch<React.SetStateAction<string>>;
+}
+
+const SearchWriter = ({ searchValue, setSearchValue }: SearchWriterProps) => {
   const [isSelected, setIsSelected] = useState(false);
   const setNewSeries = useSetRecoilState(newSeriesAtom);
 
-  const debouncedArtist = useDebounce(searchArtist, 1000);
+  const debouncedArtist = useDebounce(searchValue, 1000);
 
   const { data, loading } = useSearchArtists(debouncedArtist);
 
   const handleSelect = (value: SearchResults) => {
-    setSearchArtist(value.name);
+    setSearchValue(value.name);
     setNewSeries((prev) => ({ ...prev, writerId: value.id }));
     setIsSelected(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchArtist(e.target.value);
+    setSearchValue(e.target.value);
     setIsSelected(false);
   };
 
@@ -32,7 +36,7 @@ const SearchWriter = () => {
       <SearchInput
         id="search-writer"
         label="Guión"
-        value={searchArtist}
+        value={searchValue}
         onChange={handleChange}
         onSelect={handleSelect}
         loading={loading && !isSelected}

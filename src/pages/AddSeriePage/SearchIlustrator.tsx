@@ -7,23 +7,30 @@ import { SearchResults } from "@/types";
 
 import SearchInput from "@components/SearchInput";
 
-const SearchIlustrator = () => {
-  const [searchArtist, setSearchArtist] = useState("");
+interface SearchIlustratorProps {
+  searchValue: string;
+  setSearchValue: React.Dispatch<React.SetStateAction<string>>;
+}
+
+const SearchIlustrator = ({
+  searchValue,
+  setSearchValue,
+}: SearchIlustratorProps) => {
   const [isSelected, setIsSelected] = useState(false);
   const setNewSeries = useSetRecoilState(newSeriesAtom);
 
-  const debouncedArtist = useDebounce(searchArtist, 1000);
+  const debouncedArtist = useDebounce(searchValue, 1000);
 
   const { data, loading } = useSearchArtists(debouncedArtist);
 
   const handleSelect = (value: SearchResults) => {
-    setSearchArtist(value.name);
+    setSearchValue(value.name);
     setNewSeries((prev) => ({ ...prev, illustratorId: value.id }));
     setIsSelected(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchArtist(e.target.value);
+    setSearchValue(e.target.value);
     setIsSelected(false);
   };
 
@@ -32,7 +39,7 @@ const SearchIlustrator = () => {
       <SearchInput
         id="search-illustrator"
         label="Dibujo"
-        value={searchArtist}
+        value={searchValue}
         onChange={handleChange}
         onSelect={handleSelect}
         loading={loading && !isSelected}

@@ -7,23 +7,30 @@ import { newSeriesAtom } from "@atoms/newSeries";
 
 import SearchInput from "@components/SearchInput";
 
-const SearchPrintFormat = () => {
-  const [searchFormat, setSearchFormat] = useState("");
+interface SearchPrintFormatProps {
+  searchValue: string;
+  setSearchValue: React.Dispatch<React.SetStateAction<string>>;
+}
+
+const SearchPrintFormat = ({
+  searchValue,
+  setSearchValue,
+}: SearchPrintFormatProps) => {
   const [isSelected, setIsSelected] = useState(false);
   const setNewSeries = useSetRecoilState(newSeriesAtom);
 
-  const debouncedFormat = useDebounce(searchFormat, 1000);
+  const debouncedFormat = useDebounce(searchValue, 1000);
 
   const { data, loading } = useSearchPrintFormats(debouncedFormat);
 
   const handleSelect = (value: SearchResults) => {
-    setSearchFormat(value.name);
+    setSearchValue(value.name);
     setNewSeries((prev) => ({ ...prev, printFormatId: value.id }));
     setIsSelected(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchFormat(e.target.value);
+    setSearchValue(e.target.value);
     setIsSelected(false);
   };
 
@@ -32,7 +39,7 @@ const SearchPrintFormat = () => {
       <SearchInput
         id="search-print-format"
         label="Formato"
-        value={searchFormat}
+        value={searchValue}
         onChange={handleChange}
         onSelect={handleSelect}
         loading={loading && !isSelected}

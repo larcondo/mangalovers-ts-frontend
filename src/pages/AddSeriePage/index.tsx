@@ -1,6 +1,7 @@
 import "./index.css";
+import { useState } from "react";
 import { useRecoilState } from "recoil";
-import { newSeriesAtom } from "@atoms/newSeries";
+import { newSeriesAtom, initialNewSeries } from "@atoms/newSeries";
 import { ADD_SERIE } from "@graphql/mutations";
 import { useMutation } from "@apollo/client";
 
@@ -12,18 +13,29 @@ import SearchPublisher from "./SearchPublisher";
 import SearchWriter from "./SearchWriter";
 import SearchIlustrator from "./SearchIlustrator";
 import SearchPrintFormat from "./SearchPrintFormat";
-import { Series } from "@/types";
-
-interface AddSerieResponse {
-  addSerie: Series;
-}
+import { AddSerieResponse } from "@graphql/types";
 
 const AddSeriePage = () => {
+  const [searchPublisher, setSearchPublisher] = useState("");
+  const [searchWriter, setSearchWriter] = useState("");
+  const [searchIllustrator, setSearchIllustrator] = useState("");
+  const [searchPrintFormat, setSearchPrintFormat] = useState("");
   const [newSeries, setNewSeries] = useRecoilState(newSeriesAtom);
+
+  const resetFields = () => {
+    // Reset fields
+    setSearchPublisher("");
+    setSearchWriter("");
+    setSearchIllustrator("");
+    setSearchPrintFormat("");
+    setNewSeries(initialNewSeries);
+  };
+
   const [addSerie] = useMutation<AddSerieResponse>(ADD_SERIE, {
     onError: (err) => console.log(err),
     onCompleted: ({ addSerie }) => {
       console.log("Agregado:", addSerie);
+      resetFields();
     },
   });
 
@@ -54,7 +66,7 @@ const AddSeriePage = () => {
           <TextInput
             id="series-name"
             label="Nombre"
-            defaultValue={newSeries.name}
+            value={newSeries.name}
             onChange={handleNameChange}
           />
 
@@ -68,10 +80,22 @@ const AddSeriePage = () => {
           >
             Tomo único <Switch id="single-volume" onChange={handleCheck} />
           </div>
-          <SearchPublisher />
-          <SearchPrintFormat />
-          <SearchWriter />
-          <SearchIlustrator />
+          <SearchPublisher
+            searchValue={searchPublisher}
+            setSearchValue={setSearchPublisher}
+          />
+          <SearchPrintFormat
+            searchValue={searchPrintFormat}
+            setSearchValue={setSearchPrintFormat}
+          />
+          <SearchWriter
+            searchValue={searchWriter}
+            setSearchValue={setSearchWriter}
+          />
+          <SearchIlustrator
+            searchValue={searchIllustrator}
+            setSearchValue={setSearchIllustrator}
+          />
         </div>
 
         <button type="submit" className="submit-button">
