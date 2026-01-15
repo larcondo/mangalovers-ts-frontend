@@ -1,22 +1,23 @@
-.form-add-serie input[type="text"] {
-  /* background-color: orange; */
-  padding: 1ch;
-}
-
-.form-add-serie input[type="number"] {
-  /* background-color: orange; */
-  padding: 1ch;
-  max-width: 20ch;
-}
-
-.form-add-serie button {
-  width: 50%;
-  padding: 1em 2em;
+.form-new-series {
+  max-width: 600px;
   margin: 0 auto;
-  cursor: pointer;
+  /* border: 1px solid white; */
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
 }
 
-.form-add-serie input[type="checkbox"]:checked {
-  background-color: orange;
-  padding: 1em;
+.form-new-series .input-container {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1em;
+  column-gap: 2em;
+}
+
+.form-new-series .submit-button {
+  /* background-color: orange; */
+  align-self: center;
+  padding: 2ch 4ch;
+  cursor: pointer;
 }

@@ -1,0 +1,18 @@
+.text-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-input label {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  padding: 0.5ch;
+  color: #bbb;
+}
+
+.text-input input {
+  width: 100%;
+  font-size: 14px;
+  padding: 1ch;
+}

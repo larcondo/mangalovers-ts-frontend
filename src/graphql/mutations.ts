@@ -2,26 +2,28 @@ import { gql } from "@apollo/client";
 import { ALL_FRAGMENTS } from "./fragments";
 
 export const ADD_SERIE = gql`
-  ${ALL_FRAGMENTS.Series.basic}
+  ${ALL_FRAGMENTS.Series.complete}
   mutation AddSerie(
     $name: String!,
-    $publisher: String!,
-    $format: String!,
-    $volumeQty: Int,
-    $writer: String,
-    $illustrator: String
+    $publisherId: ID!,
+    $printFormatId: ID!,
+    $writerId: ID!,
+    $illustratorId: ID!,
+    $urlCover: String,
+    $isSingleVolume: Boolean
   ) {
     addSerie(
       name: $name,
-      publisher: $publisher,
-      format: $format,
-      volumeQty: $volumeQty,
-      writer: $writer,
-      illustrator: $illustrator
+      publisherId: $publisherId,
+      printFormatId: $printFormatId,
+      writerId: $writerId,
+      illustratorId: $illustratorId,
+      urlCover: $urlCover,
+      isSingleVolume: $isSingleVolume
     ) {
-      ...SeriesFieldsBasic
+      ...SeriesFieldsComplete
     }
-  }
+}
 `;
 
 export const CREATE_VOLUME = gql`
@@ -70,17 +72,16 @@ export const USER_ADD_VOLUME = gql`
 `;
 
 export const USER_REMOVE_VOLUME = gql`
-  mutation UserRemoveVolume($volumeId: String!) {
+  mutation UserRemoveVolume($volumeId: ID!) {
     userRemoveVolume(volumeId: $volumeId)
   }
 `;
 
 export const USER_TOGGLE_READ = gql`
   ${ALL_FRAGMENTS.Volume.complete}
-  mutation UserToggleVolume($volumeId: String!) {
+  mutation UserToggleVolume($volumeId: ID!) {
     userToggleVolume(volumeId: $volumeId) {
       id
-      userHasIt
       volume {
         ...VolumeFieldsComplete
       }

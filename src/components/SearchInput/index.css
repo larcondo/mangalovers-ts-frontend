@@ -1,0 +1,51 @@
+.search-input {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.search-input label {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  padding: 0.5ch;
+  color: #bbb;
+}
+
+.search-input input {
+  width: 100%;
+  font-size: 14px;
+  padding: 1ch;
+}
+
+.search-input .loader {
+  position: absolute;
+  bottom: 1ch;
+  right: 1ch;
+}
+
+.search-input .search-list-container {
+  position: relative;
+}
+
+.search-input .search-list {
+  position: absolute;
+  border-top: none;
+  border-radius: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 1%;
+  z-index: 10;
+  background-color: #303030;
+  box-shadow: 0px 10px 20px 0px black;
+  width: 98%;
+}
+
+.search-input .search-item {
+  padding: 1ch;
+  cursor: pointer;
+}
+
+.search-input .search-item:hover {
+  background-color: rgba(0, 0, 0, 0.4);
+}
