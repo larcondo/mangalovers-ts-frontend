@@ -33,7 +33,7 @@ export interface NewSeries {
   illustratorId: string;
   printFormatId: string;
   urlCover?: string;
-  isSingleVolume?: boolean;
+  isSingleVolume: boolean;
 }
 
 export interface Pagination {

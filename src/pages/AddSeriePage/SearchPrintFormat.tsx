@@ -31,6 +31,7 @@ const SearchPrintFormat = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(e.target.value);
+    setNewSeries((prev) => ({ ...prev, printFormatId: "" }));
     setIsSelected(false);
   };
 

@@ -13,6 +13,7 @@ export default defineConfig({
       "@graphql": "/src/graphql",
       "@hooks": "/src/hooks",
       "@pages": "/src/pages",
+      "@services": "/src/services",
       "@utils": "/src/utils",
     },
   },

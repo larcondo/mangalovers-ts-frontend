@@ -1,4 +1,13 @@
+.new-series-container {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  max-width: 800px;
+  margin: 0 auto;
+  align-items: center;
+}
+
 .form-new-series {
+  width: 100%;
   max-width: 600px;
   margin: 0 auto;
   /* border: 1px solid white; */
@@ -20,4 +29,11 @@
   align-self: center;
   padding: 2ch 4ch;
   cursor: pointer;
+}
+
+.switch-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2ch;
 }

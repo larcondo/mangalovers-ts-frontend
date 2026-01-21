@@ -31,6 +31,7 @@ const SearchPublisher = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(e.target.value);
+    setNewSeries((prev) => ({ ...prev, publisherId: "" }));
     setIsSelected(false);
   };
 

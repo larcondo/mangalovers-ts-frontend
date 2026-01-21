@@ -31,6 +31,7 @@ const SearchIlustrator = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(e.target.value);
+    setNewSeries((prev) => ({ ...prev, illustratorId: "" }));
     setIsSelected(false);
   };
 

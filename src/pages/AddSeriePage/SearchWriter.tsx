@@ -28,6 +28,7 @@ const SearchWriter = ({ searchValue, setSearchValue }: SearchWriterProps) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(e.target.value);
+    setNewSeries((prev) => ({ ...prev, writerId: "" }));
     setIsSelected(false);
   };
 
