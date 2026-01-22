@@ -1,0 +1,32 @@
+.date-selector {
+  box-sizing: border-box;
+  display: flex;
+  padding: 8px;
+  gap: 2px;
+  /* background-color: orange; */
+}
+
+.date-selector .day-input {
+  /* padding: 1ch; */
+  /* width: 8ch; */
+  text-align: center;
+  line-height: 30px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+.date-selector .year-input {
+  /* padding: 1ch; */
+  line-height: 30px;
+  width: 10ch;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+.date-selector .month-select {
+  padding: 1ch;
+  text-align: left;
+  border: 1px solid;
+  border-radius: 4px;
+}

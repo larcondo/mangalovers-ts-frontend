@@ -14,7 +14,7 @@
   top: 0;
   left: 0;
   /* border: 10px solid red; */
-  background-color: rgba(0,0,0,0.3);
+  background-color: rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(2px);
   visibility: hidden;
 }
@@ -53,7 +53,28 @@ input[type="file"] {
   background-color: #545454;
 }
 
+.image-input-form .image-name {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  /* color: yellow; */
+}
+
+.image-input-form .image-size {
+  margin: 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  /* color: pink; */
+}
+
 @keyframes appear {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }

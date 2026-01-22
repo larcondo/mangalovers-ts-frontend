@@ -1,0 +1,32 @@
+.number-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.number-input label {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  padding: 0.5ch;
+  color: #bbb;
+}
+
+.number-input input {
+  width: 100%;
+  font-size: 14px;
+  padding: 1ch;
+  text-align: right;
+}
+
+/* Para navegadores WebKit (Chrome, Safari, Edge) */
+.number-input input::-webkit-outer-spin-button,
+.number-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Para Firefox */
+.number-input input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

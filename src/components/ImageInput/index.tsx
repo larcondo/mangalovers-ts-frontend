@@ -37,7 +37,7 @@ const ImageInput = ({ setImage = undefined }: ImageInputProps) => {
   };
 
   return (
-    <div className="flex-column gap-1 image-input-form">
+    <div className="flex-column image-input-form">
       {!img ? (
         <div className="flex-column justify-center align-center image-placeholder-rectangle">
           <label htmlFor="cover" className="label-image-uploader">
@@ -66,10 +66,14 @@ const ImageInput = ({ setImage = undefined }: ImageInputProps) => {
               onChange={handleFileChange}
             />
           </div>
-          {img.name && <p style={{ textAlign: "left" }}>Name: {img.name}</p>}
+          {img.name && (
+            <p className="image-name">
+              <b>Name:</b> {img.name}
+            </p>
+          )}
           {img.raw && (
-            <p style={{ textAlign: "left" }}>
-              Size: {getFileSize(img.raw.size)}
+            <p className="image-size">
+              <b>Size:</b> {getFileSize(img.raw.size)}
             </p>
           )}
         </>
