@@ -1,4 +1,4 @@
-import "./index.css";
+import styles from "./index.module.css";
 import { useLocation, useNavigate } from "react-router-dom";
 import useLogout from "@hooks/useLogout";
 
@@ -16,8 +16,8 @@ const NavBar = () => {
   };
 
   return (
-    <nav className="nav-bar">
-      <section className="links">
+    <nav className={styles.navBar}>
+      <section className={styles.links}>
         <NavigationLink path="/" text="Home" currentPath={pathname} />
         <NavigationLink path="/series" text="Series" currentPath={pathname} />
         <NavigationLink

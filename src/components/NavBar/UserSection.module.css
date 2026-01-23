@@ -1,17 +1,5 @@
-nav.nav-bar {
-  display: flex;
-  padding: 0 10%;
-  background-color: rgba(0,0,0,0.2);
-}
-
-nav.nav-bar .links {
-  display: flex;
-  justify-content: flex-start;
-  flex: 1;
-}
-
-nav.nav-bar .login {
-  background-color: rgba(0,0,0,0.5);
+.login {
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -20,30 +8,13 @@ nav.nav-bar .login {
   position: relative;
 }
 
-nav.nav-bar .login > a {
+.login > a {
   flex-grow: 1;
   padding: 1ch 0;
   text-decoration: none;
 }
 
-.navigation-link {
-  padding: 1ch 2ch;
-  text-decoration: none;
-  color: #e3e3e3;
-  border: 4px solid transparent;
-  border-radius: 0px;
-}
-
-.navigation-link:hover {
-  background-color: rgba(0,0,0,0.5);
-}
-
-.navigation-link.active {
-  /* background-color: darkgreen; */
-  border-bottom-color: limegreen;
-}
-
-.login .user-button {
+.login .userButton {
   /* background-color: green; */
   flex-grow: 1;
   height: 100%;
@@ -52,7 +23,7 @@ nav.nav-bar .login > a {
   cursor: pointer;
 }
 
-.login .user-button:hover {
+.login .userButton:hover {
   background-color: gray;
 }
 

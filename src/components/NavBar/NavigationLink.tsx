@@ -1,3 +1,4 @@
+import styles from "./NavigationLink.module.css";
 import { Link } from "react-router-dom";
 
 interface NavigationLinkProps {
@@ -6,12 +7,19 @@ interface NavigationLinkProps {
   currentPath: string;
 }
 
-const NavigationLink = ({ path, text, currentPath }: NavigationLinkProps) => {  
-  return(
-    <Link to={path} className={ currentPath === path ? "navigation-link active" : "navigation-link"}>
-      { text }
+const NavigationLink = ({ path, text, currentPath }: NavigationLinkProps) => {
+  return (
+    <Link
+      to={path}
+      className={
+        currentPath === path
+          ? `${styles.navigationLink} ${styles.active}`
+          : styles.navigationLink
+      }
+    >
+      {text}
     </Link>
-  )
-}
+  );
+};
 
 export default NavigationLink;
