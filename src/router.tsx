@@ -11,6 +11,7 @@ import UserSeriesPage from "@pages/UserSeriesPage";
 import UserVolumesPage from "@pages/UserVolumesPage";
 import UserSummaryPage from "@pages/UserSummaryPage";
 import AddSeriePage from "@pages/AddSeriePage";
+import AddVolumePage from "@pages/AddVolumePage";
 
 const router = createBrowserRouter([
   {
@@ -39,6 +40,7 @@ const router = createBrowserRouter([
         ],
       },
       { path: "/addserie", element: <AddSeriePage /> },
+      { path: "/addvolume", element: <AddVolumePage /> },
     ],
   },
   {

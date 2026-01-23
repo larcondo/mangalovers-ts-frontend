@@ -33,15 +33,6 @@ const AddSeriePage = () => {
   const [newSeries, setNewSeries] = useRecoilState(newSeriesAtom);
   const isValid = useRecoilValue(newSeriesValidState);
 
-  const resetFields = () => {
-    // Reset fields
-    setSearchPublisher("");
-    setSearchWriter("");
-    setSearchIllustrator("");
-    setSearchPrintFormat("");
-    setNewSeries(initialNewSeries);
-  };
-
   const [addSerie] = useMutation<AddSerieResponse>(ADD_SERIE, {
     onError: (err) => console.log(err),
     onCompleted: ({ addSerie }) => {
@@ -51,6 +42,15 @@ const AddSeriePage = () => {
       resetFields();
     },
   });
+
+  const resetFields = () => {
+    // Reset fields
+    setSearchPublisher("");
+    setSearchWriter("");
+    setSearchIllustrator("");
+    setSearchPrintFormat("");
+    setNewSeries(initialNewSeries);
+  };
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let urlCover: string | undefined;

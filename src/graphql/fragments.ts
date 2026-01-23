@@ -75,6 +75,7 @@ export const VOLUME_FIELDS_COMPLETE = gql`
     title
     synopsis
     urlCover
+    publicationDate
     series {
       name
     }

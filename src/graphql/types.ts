@@ -59,6 +59,10 @@ export interface SearchVar {
   query: string;
 }
 
+export interface SearchSeriesResponse {
+  searchSeries: SearchResults[];
+}
+
 export interface SearchArtistsResponse {
   searchArtists: SearchResults[];
 }

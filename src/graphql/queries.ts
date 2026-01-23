@@ -113,6 +113,15 @@ export const VOLUME_DETAILS = gql`
   }
 `;
 
+export const SEARCH_SERIES = gql`
+  query SearchSeries($query: String!) {
+    searchSeries(query: $query) {
+      id
+      name
+    }
+  }
+`;
+
 export const SEARCH_ARTISTS = gql`
   query SearchArtists($query: String!) {
     searchArtists(query: $query) {

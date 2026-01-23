@@ -1,0 +1,42 @@
+.form-new-volume {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2em;
+}
+
+.form-new-volume .input-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 14px;
+  row-gap: 12px;
+}
+
+.form-new-volume div:first-child {
+  grid-column: 6 span;
+  grid-row: 4 span;
+}
+
+.form-new-volume .input-container div {
+  grid-column: 6 span;
+}
+
+.form-new-volume .input-container div:nth-child(3) {
+  grid-column: 6 span;
+}
+
+.form-new-volume .input-container div:nth-child(4) {
+  grid-column: 2 span;
+}
+
+.form-new-volume .input-container div:nth-child(5) {
+  grid-column: 4 span;
+}
+
+.form-new-volume .submit-button {
+  padding: 2ch 4ch;
+  cursor: pointer;
+}

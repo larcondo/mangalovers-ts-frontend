@@ -26,21 +26,23 @@ export const ADD_SERIE = gql`
 }
 `;
 
-export const CREATE_VOLUME = gql`
+export const ADD_VOLUME = gql`
   ${ALL_FRAGMENTS.Volume.complete}
   mutation AddVolume(
     $number: Int!,
-    $seriesId: String!,
+    $seriesId: ID!,
     $title: String,
-    $sinopsis: String,
-    $urlcover: String
+    $urlCover: String,
+    $synopsis: String,
+    $publicationDate: Date
   ) {
     addVolume(
       number: $number,
       seriesId: $seriesId,
       title: $title,
-      sinopsis: $sinopsis,
-      urlcover: $urlcover
+      urlCover: $urlCover,
+      synopsis: $synopsis,
+      publicationDate: $publicationDate
     ) {
       ...VolumeFieldsComplete
     }
