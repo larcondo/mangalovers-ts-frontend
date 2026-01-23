@@ -1,4 +1,4 @@
-import "./index.css";
+import styles from "./index.module.css";
 import { Link } from "react-router-dom";
 import { Series } from "@/types";
 import CoverImage from "@components/CoverImage";
@@ -9,9 +9,9 @@ interface MangaCardProps {
 
 const MangaCard = ({ series }: MangaCardProps) => {
   return (
-    <div className="manga-card">
+    <div className={styles.mangaCard}>
       <Link to={`/series/${series.id}`}>
-        <div className="manga-cover">
+        <div className={styles.mangaCover}>
           <CoverImage url={series.urlCover} />
         </div>
         <p>{series.name.toUpperCase()}</p>
