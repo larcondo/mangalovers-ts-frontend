@@ -1,8 +1,8 @@
-.stat-value {
+.statValue {
   width: fit-content;
 }
 
-.stat-value .number {
+.statValue .number {
   font-size: 2.5em;
   border: 1px solid;
   border-radius: 50%;
@@ -10,6 +10,6 @@
   aspect-ratio: 1/1;
 }
 
-.stat-value .text {
+.statValue .text {
   padding: 1ch 0;
 }
