@@ -1,14 +1,5 @@
-.login-page {
-  height: 100vh;
-}
-
-.login-page > h1 {
-  padding: 1em 0;
-}
-
-form.login-form {
-  background-color: #1c1c1c;
-  max-width: 500px;
+.loginForm {
+  max-width: 400px;
   margin: 1em auto;
   padding: 3em 2em;
   display: flex;
@@ -16,28 +7,27 @@ form.login-form {
   justify-content: flex-start;
   gap: 20px;
   border-radius: 10px;
+  background-color: #1c1c1c;
   box-shadow: 0 0 20px 5px #101010;
 }
 
-.input-container {
+.inputContainer {
   display: flex;
   flex-direction: column;
-  /* background-color: blue; */
 }
 
-.input-container input {
+.inputContainer input {
   padding: 2ch;
   border: 1px solid #434343;
   border-radius: 5px;
 }
 
-.input-container label {
+.inputContainer label {
   text-align: left;
   padding: 6px 4px;
-  /* background-color: darkred; */
 }
 
-.login-button {
+.loginButton {
   padding: 1em;
   width: 100%;
   cursor: pointer;
@@ -45,8 +35,9 @@ form.login-form {
   border: none;
   font-size: 1em;
   background-color: #565656;
+  margin-top: 1em;
 }
 
-.login-button:hover {
+.loginButton:hover {
   background-color: #505050;
 }

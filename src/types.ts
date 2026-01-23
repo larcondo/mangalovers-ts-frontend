@@ -71,6 +71,11 @@ export interface NewVolume {
   publicationDate?: Date;
 }
 
+export interface Credentials {
+  username: string;
+  password: string;
+}
+
 export interface UserLogged {
   username: string;
   accessToken: string;

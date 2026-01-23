@@ -1,4 +1,4 @@
-import "./index.css";
+import styles from "./index.module.css";
 
 interface TextInputProps {
   id: string;
@@ -14,7 +14,7 @@ const TextInput = ({
   onChange,
 }: TextInputProps) => {
   return (
-    <div className="text-input">
+    <div className={styles.textInput}>
       <label htmlFor={id}>{label}</label>
       <input type="text" name={id} id={id} value={value} onChange={onChange} />
     </div>

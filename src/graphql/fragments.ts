@@ -65,6 +65,7 @@ export const VOLUME_FIELDS_BASIC = gql`
     title
     synopsis
     urlCover
+    publicationDate
   }
 `;
 

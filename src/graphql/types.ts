@@ -88,6 +88,11 @@ export interface LoginResponse {
   login: UserLogged;
 }
 
+export interface LoginVar {
+  username: string;
+  password: string;
+}
+
 export interface UserAddVolumeResponse {
   userAddVolume: UserVolume;
 }
