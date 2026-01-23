@@ -1,9 +1,9 @@
-.number-input {
+.numberInput {
   display: flex;
   flex-direction: column;
 }
 
-.number-input label {
+.numberInput label {
   width: 100%;
   text-align: left;
   font-size: 14px;
@@ -11,22 +11,24 @@
   color: #bbb;
 }
 
-.number-input input {
+.numberInput input {
   width: 100%;
   font-size: 14px;
   padding: 1ch;
   text-align: right;
+  border: 1px solid #434343;
+  border-radius: 4px;
 }
 
 /* Para navegadores WebKit (Chrome, Safari, Edge) */
-.number-input input::-webkit-outer-spin-button,
-.number-input input::-webkit-inner-spin-button {
+.numberInput input::-webkit-outer-spin-button,
+.numberInput input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
 /* Para Firefox */
-.number-input input[type="number"] {
+.numberInput input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
 }

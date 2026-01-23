@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 
 interface NumberInputProps {
   id: string;
@@ -14,7 +14,7 @@ const NumberInput = ({
   onChange,
 }: NumberInputProps) => {
   return (
-    <div className="number-input">
+    <div className={style.numberInput}>
       <label htmlFor={id}>{label}</label>
       <input
         type="number"

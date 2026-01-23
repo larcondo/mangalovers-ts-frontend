@@ -1,9 +1,9 @@
-.text-area-input {
+.textAreaInput {
   display: flex;
   flex-direction: column;
 }
 
-.text-area-input label {
+.textAreaInput label {
   width: 100%;
   text-align: left;
   font-size: 14px;
@@ -11,7 +11,7 @@
   color: #bbb;
 }
 
-.text-area-input textarea {
+.textAreaInput textarea {
   width: 100%;
   /* max-width: 600px; */
   font-size: 14px;
@@ -19,4 +19,6 @@
   padding: 1ch;
   resize: none;
   height: 150px;
+  border: 1px solid #434343;
+  border-radius: 4px;
 }

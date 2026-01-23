@@ -1,5 +1,5 @@
+import style from "./index.module.css";
 import { useState } from "react";
-import "./index.css";
 
 interface DateTextInputProps {
   id: string;
@@ -36,7 +36,7 @@ const DateTextInput = ({
   };
 
   return (
-    <div className="date-text-input">
+    <div className={style.dateTextInput}>
       <label htmlFor={id}>{label}</label>
       <input
         type="text"

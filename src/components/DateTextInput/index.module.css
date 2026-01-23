@@ -1,11 +1,11 @@
-.date-text-input {
+.dateTextInput {
   display: flex;
   flex-direction: column;
   position: relative;
   height: max-content;
 }
 
-.date-text-input label {
+.dateTextInput label {
   width: 100%;
   text-align: left;
   font-size: 14px;
@@ -13,14 +13,16 @@
   color: #bbb;
 }
 
-.date-text-input input {
+.dateTextInput input {
   width: 100%;
   font-size: 14px;
   padding: 1ch;
   text-align: right;
+  border: 1px solid #434343;
+  border-radius: 4px;
 }
 
-.date-text-input span {
+.dateTextInput span {
   position: absolute;
   font-size: 10px;
   left: 5px;
@@ -33,5 +35,4 @@
   font-weight: bold;
   color: #aa0000;
   background-color: #ff5555;
-  /* background-color: rgba(0, 0, 0, 0.5); */
 }
