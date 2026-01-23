@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 import { useState } from "react";
 import coverNotFound from "@assets/cover-not-found.jpg";
 const SERVER_IMG_PREFIX = "http://localhost:3010";
@@ -11,7 +11,7 @@ const CoverImage = ({ url }: CoverImageProps) => {
   const [loaded, setLoaded] = useState<boolean>(false);
   const coverUrl = !url ? coverNotFound : `${SERVER_IMG_PREFIX}${url}`;
 
-  const imgClass = `coverimg ${loaded ? "loaded" : "loading"}`;
+  const imgClass = `${style.coverimg} ${loaded ? style.loaded : style.loading}`;
 
   return (
     <img

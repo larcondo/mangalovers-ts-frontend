@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 import { Pagination } from "@/types";
 
 interface PageSelectorProps {
@@ -16,7 +16,7 @@ const PageSelector = ({
 
   const buttons = Array.from(
     Array(pagination.totalPages).keys(),
-    (x) => x + start
+    (x) => x + start,
   );
 
   const decPage = () => {
@@ -27,15 +27,15 @@ const PageSelector = ({
     onClick(
       pagination.page < pagination.totalPages
         ? pagination.page + 1
-        : pagination.totalPages
+        : pagination.totalPages,
     );
   };
 
   return (
-    <div className="flex-row justify-center pag-button-container">
+    <div className={`flex-row justify-center ${style.pagButtonContainer}`}>
       <button
         type="button"
-        className="pag-button"
+        className={style.pagButton}
         onClick={decPage}
         disabled={pagination.page === 1}
       >
@@ -46,14 +46,18 @@ const PageSelector = ({
           type="button"
           key={b}
           onClick={() => onClick(b)}
-          className={pagination.page === b ? "pag-button active" : "pag-button"}
+          className={
+            pagination.page === b
+              ? `${style.pagButton} ${style.active}`
+              : style.pagButton
+          }
         >
           {b}
         </button>
       ))}
       <button
         type="button"
-        className="pag-button"
+        className={style.pagButton}
         onClick={incPage}
         disabled={pagination.page === pagination.totalPages}
       >

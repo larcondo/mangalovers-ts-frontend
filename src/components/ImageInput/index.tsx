@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 import { useState } from "react";
 import { LoadedImage } from "@/types";
 
@@ -37,10 +37,12 @@ const ImageInput = ({ setImage = undefined }: ImageInputProps) => {
   };
 
   return (
-    <div className="flex-column image-input-form">
+    <div className={`${style.imageInputForm} flex-column`}>
       {!img ? (
-        <div className="flex-column justify-center align-center image-placeholder-rectangle">
-          <label htmlFor="cover" className="label-image-uploader">
+        <div
+          className={`${style.imagePlaceholderRectangle} flex-column justify-center align-center`}
+        >
+          <label htmlFor="cover" className={style.labelImageUploader}>
             Subir una imagen...
           </label>
           <input
@@ -53,10 +55,12 @@ const ImageInput = ({ setImage = undefined }: ImageInputProps) => {
       ) : (
         <>
           {img.preview && (
-            <img src={img.preview} alt="Cover" className="cover" />
+            <img src={img.preview} alt="Cover" className={style.cover} />
           )}
-          <div className="image-placeholder-rectangle change flex-column justify-center align-center">
-            <label htmlFor="cover2" className="label-image-uploader">
+          <div
+            className={`${style.imagePlaceholderRectangle} ${style.change} flex-column justify-center align-center`}
+          >
+            <label htmlFor="cover2" className={style.labelImageUploader}>
               Cambiar imagen...
             </label>
             <input
@@ -67,12 +71,12 @@ const ImageInput = ({ setImage = undefined }: ImageInputProps) => {
             />
           </div>
           {img.name && (
-            <p className="image-name">
+            <p className={style.imageName}>
               <b>Name:</b> {img.name}
             </p>
           )}
           {img.raw && (
-            <p className="image-size">
+            <p className={style.imageSize}>
               <b>Size:</b> {getFileSize(img.raw.size)}
             </p>
           )}

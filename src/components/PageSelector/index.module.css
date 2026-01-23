@@ -1,8 +1,8 @@
-.pag-button-container {
+.pagButtonContainer {
   gap: 1ch;
 }
 
-.pag-button {
+.pagButton {
   width: 5ch;
   padding: 1ch;
   cursor: pointer;
@@ -11,10 +11,10 @@
   background-color: #464646;
 }
 
-.pag-button.active {
+.pagButton.active {
   background-color: #467746;
 }
 
-.pag-button:disabled {
+.pagButton:disabled {
   background-color: #2f2f2f;
 }
