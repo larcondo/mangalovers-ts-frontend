@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 
 interface SwitchProps {
   id: string;
@@ -8,16 +8,16 @@ interface SwitchProps {
 
 const Switch = ({ id, isChecked, onChange }: SwitchProps) => {
   return (
-    <label htmlFor={id} className="switch">
+    <label htmlFor={id} className={style.switch}>
       <input
         type="checkbox"
         name={id}
         id={id}
         checked={isChecked}
-        className="checkbox"
+        className={style.checkbox}
         onChange={onChange}
       />
-      <span className="slider"></span>
+      <span className={style.slider}></span>
     </label>
   );
 };

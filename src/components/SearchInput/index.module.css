@@ -1,10 +1,10 @@
-.search-input {
+.searchInput {
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
-.search-input label {
+.searchInput label {
   width: 100%;
   text-align: left;
   font-size: 14px;
@@ -12,23 +12,25 @@
   color: #bbb;
 }
 
-.search-input input {
+.searchInput input {
   width: 100%;
   font-size: 14px;
   padding: 1ch;
+  border: 1px solid #434343;
+  border-radius: 4px;
 }
 
-.search-input .loader {
+.searchInput .loader {
   position: absolute;
   bottom: 1ch;
   right: 1ch;
 }
 
-.search-input .search-list-container {
+.searchInput .searchListContainer {
   position: relative;
 }
 
-.search-input .search-list {
+.searchInput .searchList {
   position: absolute;
   border-top: none;
   border-radius: 4px;
@@ -41,11 +43,11 @@
   width: 98%;
 }
 
-.search-input .search-item {
+.searchInput .searchItem {
   padding: 1ch;
   cursor: pointer;
 }
 
-.search-input .search-item:hover {
+.searchInput .searchItem:hover {
   background-color: rgba(0, 0, 0, 0.4);
 }

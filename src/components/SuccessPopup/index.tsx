@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 
 interface SuccessPopupProps {
   message: string;
@@ -9,9 +9,9 @@ const SuccessPopup = ({ message, onClose }: SuccessPopupProps) => {
   if (!message) return null;
 
   return (
-    <div className="success-popup">
-      <span className="message">{message}</span>
-      <button type="button" onClick={onClose} className="close-button">
+    <div className={style.successPopup}>
+      <span className={style.message}>{message}</span>
+      <button type="button" onClick={onClose} className={style.closeButton}>
         X
       </button>
     </div>

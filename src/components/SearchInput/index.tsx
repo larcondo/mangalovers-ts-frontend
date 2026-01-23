@@ -1,4 +1,5 @@
-import "./index.css";
+// import "./index.css";
+import style from "./index.module.css";
 import { SearchResults } from "@/types";
 
 import CircleLoader from "@components/CircleLoader/input";
@@ -33,7 +34,7 @@ const SearchInput = ({
   };
 
   return (
-    <div className="search-input">
+    <div className={style.searchInput}>
       <label htmlFor={id}>{label}</label>
       <input
         type="text"
@@ -46,19 +47,19 @@ const SearchInput = ({
         onBlur={() => setIsFocused(false)}
         autoComplete="off"
       />
-      <div className="loader">{loading && <CircleLoader />}</div>
+      <div className={style.loader}>{loading && <CircleLoader />}</div>
 
       <div
-        className="search-list-container"
+        className={style.searchListContainer}
         onMouseDown={(e) => e.preventDefault()}
       >
         {!loading && results && results.length > 0 && isFocused && (
-          <ul className="search-list">
+          <ul className={style.searchList}>
             {results.map((r) => (
               <li
                 key={r.id}
                 onClick={() => handleSelect(r)}
-                className="search-item"
+                className={style.searchItem}
               >
                 {r.name}
               </li>
