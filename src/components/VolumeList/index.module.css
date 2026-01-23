@@ -1,7 +1,4 @@
-.volume-list {
-  /* display: flex;
-  flex-flow: row wrap;
-  gap: 10px 10px; */
+.volumeList {
   display: grid;
   grid-template-columns: 48% 48%;
   column-gap: 4%;
@@ -9,30 +6,28 @@
 
   width: 90%;
   margin: 2em auto 3em auto;
-  /* background-color: lightgreen; */
 }
 
-
 @media screen and (width > 600px) {
-  .volume-list {
+  .volumeList {
     width: 90%;
     grid-template-columns: 30% 30% 30%;
-    column-gap: calc(10% /2);
+    column-gap: calc(10% / 2);
   }
 }
 
 @media screen and (width > 800px) {
-  .volume-list {
+  .volumeList {
     width: 80%;
     grid-template-columns: repeat(4, 22%);
-    column-gap: calc(12% /3);
+    column-gap: calc(12% / 3);
   }
 }
 
 @media screen and (width > 1000px) {
-  .volume-list {
+  .volumeList {
     width: 80%;
     grid-template-columns: repeat(5, 18%);
-    column-gap: calc(10% /4);
+    column-gap: calc(10% / 4);
   }
 }

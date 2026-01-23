@@ -1,23 +1,23 @@
-.volume-card {
+.volumeCard {
   width: 100%;
   justify-self: center;
   cursor: pointer;
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   position: relative;
 }
 
-.volume-card a {
+.volumeCard a {
   text-decoration: none;
   margin: 0;
   padding: 0;
   color: #444488;
 }
 
-.volume-cover {
+.volumeCover {
   border: none;
 }
 
-.volume-cover::before {
+.volumeCover::before {
   /* content: '#99'; */
   content: attr(vol-numb);
   background-color: #cc2222;
@@ -27,24 +27,20 @@
   position: absolute;
   top: 0px;
   left: 0px;
-  /* padding: 4px; */
   padding: 0.5ch 0.8ch;
   z-index: 2;
-  /* padding: 0 0.5ch; */
 }
 
-.volume-cover::after {
+.volumeCover::after {
   transition: all 0.5s ease;
-  content: '';
+  content: "";
   position: absolute;
   top: 0px;
   left: 0px;
   text-align: center;
   width: 100%;
   aspect-ratio: 5 / 7;
-  background-color: rgba(0,0,0,0.5);
-  /* background-color: transparent; */
-  /* backdrop-filter: none; */
+  background-color: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(2px);
   color: white;
   opacity: 0;
@@ -53,50 +49,44 @@
   justify-content: center;
 }
 
-.volume-cover:hover:after {
+.volumeCover:hover:after {
   content: attr(vol-title);
   opacity: 1;
 }
 
-.volume-card .volume-cover img {
+.volumeCard .volumeCover img {
   aspect-ratio: 5/7;
   width: 100%;
   display: block;
-  object-fit:cover;
+  object-fit: cover;
   object-position: left top;
 }
 
-.volume-card p {
-  /* background-color: hsl(270, 70%, 81%); */
+.volumeCard p {
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  /* width: 100%; */
   box-sizing: border-box;
 }
 
-.volume-card-header {
+.volumeCardHeader {
   margin: 0;
   padding: 0.5em;
-  /* padding: 0 0.5em; */
   font-size: 0.8em;
   font-weight: bold;
   background-color: #1c1c1c;
   color: #e3e3e3;
 }
 
-.volume-card-state {
-  /* background-color: blue; */
+.volumeCardState {
   position: absolute;
   top: 2px;
   right: -12px;
   gap: 6px;
-  /* font-weight: bold; */
-  /* box-shadow: 0px 0px 14px 4px rgba(0,0,0,0.5); */
 }
 
-.volume-card-state .hasit {
+.volumeCardState .hasit {
   background-color: green;
   flex-grow: 1;
   padding: 0.5ch 1ch;
@@ -107,7 +97,7 @@
   align-items: center;
 }
 
-.volume-card-state .readit {
+.volumeCardState .readit {
   background-color: purple;
   padding: 0.5ch 1ch;
   border-radius: 50%;

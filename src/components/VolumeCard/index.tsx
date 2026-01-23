@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 import { Link } from "react-router-dom";
 import { Volume } from "@/types";
 import CoverImage from "@components/CoverImage";
@@ -17,21 +17,23 @@ const VolumeCard = ({
   if (!volume) return null;
 
   return (
-    <div className="volume-card">
+    <div className={style.volumeCard}>
       <Link to={`/volume/${volume.id}`}>
         <div
-          className="volume-cover"
+          className={style.volumeCover}
           vol-numb={`# ${volume.number}`}
           vol-title={volume.title ?? ""}
         >
           <CoverImage url={volume.urlCover} />
         </div>
 
-        <p className="volume-card-header">{volume.series.name.toUpperCase()}</p>
+        <p className={style.volumeCardHeader}>
+          {volume.series.name.toUpperCase()}
+        </p>
       </Link>
-      <div className="volume-card-state flex-column">
-        {userHasIt && <p className="hasit">✓</p>}
-        {userReadIt && <p className="readit">R</p>}
+      <div className={style.volumeCardState + " flex-column"}>
+        {userHasIt && <p className={style.hasit}>✓</p>}
+        {userReadIt && <p className={style.readit}>R</p>}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import "./index.css";
+import style from "./index.module.css";
 import VolumeCard from "@components/VolumeCard";
 import { UserVolume, Volume } from "@/types";
 
@@ -8,11 +8,10 @@ interface VolumeListProps {
 }
 
 const VolumeList = ({ volumes, userVolumes = [] }: VolumeListProps) => {
-  // if (!volumes) return null
   if (!volumes || !volumes.length) return <NoVolumes />;
 
   return (
-    <div className="volume-list">
+    <div className={style.volumeList}>
       {volumes.map((v) => (
         <VolumeCard
           key={v.id}
