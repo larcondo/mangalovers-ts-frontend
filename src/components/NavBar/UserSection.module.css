@@ -15,7 +15,6 @@
 }
 
 .login .userButton {
-  /* background-color: green; */
   flex-grow: 1;
   height: 100%;
   border-radius: 10px;
@@ -31,13 +30,13 @@
   position: absolute;
   top: 110%;
   right: 0;
-  width: 100%;
-  padding: 1em;
+  width: 200px;
+  padding: 1em 0;
   background-color: #343434;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  gap: 1em;
+  align-items: center;
   z-index: 2;
 }
 
@@ -46,8 +45,20 @@
 }
 
 .login .submenu button {
-  padding: 2ch;
+  padding: 1ch 2ch;
   text-wrap: nowrap;
-  width: 100%;
   cursor: pointer;
+  margin-top: 1em;
+}
+
+.login .link {
+  text-decoration: none;
+  font-size: 0.9em;
+  color: initial;
+  padding: 1ch;
+  width: 100%;
+}
+
+.login .link:hover {
+  background-color: #444;
 }
